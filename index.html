@@ -1,0 +1,2678 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>भूमि समस्या समाधान आयोग — जिल्ला समिति | फाइल ट्र्याकिङ प्रणाली</title>
+  <style>
+    :root {
+      --navy: #1e3a8a;
+      --navy-dark: #172554;
+      --navy-light: #eff6ff;
+      --red: #b91c1c;
+      --red-dark: #991b1b;
+      --red-light: #fef2f2;
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --border: #cbd5e1;
+      --border-light: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --muted-light: #64748b;
+      --green: #047857;
+      --green-bg: #ecfdf5;
+      --amber: #b45309;
+      --amber-bg: #fffbeb;
+      --indigo: #4338ca;
+      --indigo-bg: #eef2ff;
+      --radius: 12px;
+      --radius-sm: 8px;
+      --shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+      --shadow-lg: 0 12px 32px rgba(15, 23, 42, 0.16);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; max-width: 100%; overflow-x: hidden;
+      font-family: 'Noto Sans Devanagari', 'Mukta', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg); color: var(--text); font-size: 14px; line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Utility & Layout */
+    .hidden { display: none !important; }
+    .container { max-width: 1520px; margin: 0 auto; padding: 0 14px; }
+    .flex { display: flex; }
+    .flex-col { flex-direction: column; }
+    .flex-wrap { flex-wrap: wrap; }
+    .items-center { align-items: center; }
+    .justify-between { justify-content: space-between; }
+    .justify-center { justify-content: center; }
+    .gap-1 { gap: 4px; }
+    .gap-2 { gap: 8px; }
+    .gap-3 { gap: 12px; }
+    .gap-4 { gap: 16px; }
+    .w-full { width: 100%; }
+    .mt-2 { margin-top: 8px; }
+    .mt-3 { margin-top: 12px; }
+    .mt-4 { margin-top: 16px; }
+    .mb-2 { margin-bottom: 8px; }
+    .mb-3 { margin-bottom: 12px; }
+    .mb-4 { margin-bottom: 16px; }
+    .text-center { text-align: center; }
+    .text-right { text-align: right; }
+    .text-xs { font-size: 12px; }
+    .text-sm { font-size: 13px; }
+    .text-base { font-size: 15px; }
+    .text-lg { font-size: 18px; }
+    .text-xl { font-size: 21px; }
+    .font-bold { font-weight: 700; }
+    .font-semibold { font-weight: 600; }
+    .text-muted { color: var(--muted); }
+    .text-navy { color: var(--navy); }
+    .text-red { color: var(--red); }
+    .text-green { color: var(--green); }
+
+    /* Header */
+    .site-header {
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 100%);
+      color: #fff; border-bottom: 4px solid var(--red);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+    }
+    .header-inner {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; padding: 12px 0;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-emblem {
+      width: 44px; height: 44px; border-radius: 12px; background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.28); display: flex; align-items: center;
+      justify-content: center; font-size: 22px; flex-shrink: 0;
+    }
+    .brand-title { font-size: 17px; font-weight: 800; margin: 0; line-height: 1.25; }
+    .brand-sub { font-size: 12px; color: #bfdbfe; margin: 2px 0 0; }
+    .header-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .status-pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px;
+      border-radius: 999px; background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.24); font-size: 11px; font-weight: 600; color: #eff6ff;
+    }
+    .status-dot { width: 8px; height: 8px; border-radius: 50%; background: #fbbf24; }
+    .status-dot.cloud { background: #34d399; }
+    .lang-switch {
+      display: inline-flex; background: rgba(255,255,255,0.12); border-radius: 8px;
+      padding: 2px; border: 1px solid rgba(255,255,255,0.22);
+    }
+    .lang-btn {
+      border: none; background: transparent; color: #dbeafe; padding: 5px 10px;
+      font-size: 12px; font-weight: 700; border-radius: 6px; cursor: pointer;
+    }
+    .lang-btn.active { background: #fff; color: var(--navy); }
+
+    /* Tier Navigation */
+    .tier-nav {
+      background: #fff; border-bottom: 1px solid var(--border-light);
+      position: sticky; top: 0; z-index: 30; box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+    }
+    .tier-tabs {
+      display: flex; gap: 6px; padding: 8px 0; overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .tier-tab {
+      border: 1px solid var(--border-light); background: #f8fafc; color: var(--muted);
+      padding: 9px 14px; border-radius: 10px; font-size: 13px; font-weight: 700;
+      cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center;
+      gap: 6px; transition: all 0.15s;
+    }
+    .tier-tab:hover { background: var(--navy-light); color: var(--navy); }
+    .tier-tab.active {
+      background: var(--navy); color: #fff; border-color: var(--navy);
+      box-shadow: 0 2px 6px rgba(30,58,138,0.25);
+    }
+
+    /* Cards & Panels */
+    .main-wrap { padding: 18px 0 36px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border-light);
+      border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px;
+    }
+    .card-header {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px; padding-bottom: 12px; margin-bottom: 14px;
+      border-bottom: 1px solid var(--border-light);
+    }
+    .hero-card {
+      max-width: 780px; margin: 0 auto 18px; text-align: center; padding: 24px 18px;
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      border-top: 4px solid var(--navy);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 8px 14px; border-radius: var(--radius-sm); border: 1px solid transparent;
+      font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.15s;
+      font-family: inherit; white-space: nowrap;
+    }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-sm { padding: 5px 10px; font-size: 12px; }
+    .btn-xs { padding: 3px 8px; font-size: 11px; }
+    .btn-primary { background: var(--navy); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: var(--navy-dark); }
+    .btn-red { background: var(--red); color: #fff; }
+    .btn-red:hover:not(:disabled) { background: var(--red-dark); }
+    .btn-outline { background: #fff; color: var(--text); border-color: var(--border); }
+    .btn-outline:hover:not(:disabled) { background: #f8fafc; border-color: #94a3b8; }
+    .btn-soft-blue { background: var(--navy-light); color: var(--navy); border-color: #bfdbfe; }
+    .btn-soft-blue:hover { background: #dbeafe; }
+    .btn-soft-red { background: var(--red-light); color: var(--red); border-color: #fecaca; }
+    .btn-soft-red:hover { background: #fee2e2; }
+    .btn-soft-amber { background: var(--amber-bg); color: var(--amber); border-color: #fde68a; }
+    .btn-soft-indigo { background: var(--indigo-bg); color: var(--indigo); border-color: #c7d2fe; }
+    .btn-soft-green { background: var(--green-bg); color: var(--green); border-color: #a7f3d0; }
+
+    /* Inputs & Forms */
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+    .form-group { display: flex; flex-direction: column; gap: 4px; }
+    .form-label {
+      font-size: 12px; font-weight: 700; color: #334155;
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    }
+    .req { color: var(--red); }
+    .input, .select, .textarea {
+      width: 100%; padding: 8px 10px; border: 1px solid var(--border);
+      border-radius: var(--radius-sm); font-size: 13px; font-family: inherit;
+      background: #fff; color: var(--text); outline: none; transition: border-color 0.15s;
+    }
+    .input:focus, .select:focus, .textarea:focus {
+      border-color: var(--navy); box-shadow: 0 0 0 3px rgba(30,58,138,0.12);
+    }
+    .input:disabled, .select:disabled { background: #f1f5f9; color: #64748b; cursor: not-allowed; }
+    .date-wrap { position: relative; display: flex; align-items: center; }
+    .date-wrap .input { padding-right: 34px; }
+    .date-trigger {
+      position: absolute; right: 4px; border: none; background: transparent;
+      cursor: pointer; font-size: 16px; padding: 4px 6px; border-radius: 6px;
+    }
+    .date-trigger:hover { background: #e2e8f0; }
+
+    /* Per-Field Remark Toggle */
+    .rmk-btn {
+      border: 1px solid #cbd5e1; background: #f8fafc; color: #475569;
+      font-size: 11px; padding: 1px 6px; border-radius: 999px; cursor: pointer;
+      font-weight: 600;
+    }
+    .rmk-btn.has-val { background: #fef3c7; border-color: #f59e0b; color: #92400e; }
+    .rmk-input {
+      margin-top: 4px; font-size: 12px; padding: 6px 8px;
+      background: #fffbeb; border: 1px dashed #f59e0b; border-radius: 6px;
+    }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+      gap: 10px; margin-bottom: 14px;
+    }
+    .kpi-card {
+      background: #fff; border: 1px solid var(--border-light); border-radius: 10px;
+      padding: 12px 14px; cursor: pointer; transition: all 0.15s;
+      border-left: 4px solid var(--navy);
+    }
+    .kpi-card:hover { transform: translateY(-1px); box-shadow: var(--shadow); }
+    .kpi-card.active { background: var(--navy-light); border-color: var(--navy); }
+    .kpi-label { font-size: 11px; font-weight: 700; color: var(--muted); }
+    .kpi-val { font-size: 22px; font-weight: 800; color: var(--text); margin-top: 2px; }
+
+    /* Badges */
+    .badge {
+      display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px;
+      border-radius: 999px; font-size: 11px; font-weight: 700; white-space: nowrap;
+    }
+    .b-gray { background: #f1f5f9; color: #334155; }
+    .b-blue { background: #dbeafe; color: #1e40af; }
+    .b-indigo { background: #e0e7ff; color: #3730a3; }
+    .b-amber { background: #fef3c7; color: #92400e; }
+    .b-purple { background: #f3e8ff; color: #6b21a8; }
+    .b-green { background: #d1fae5; color: #065f46; }
+    .b-red { background: #fee2e2; color: #991b1b; }
+
+    /* Alerts & Banners */
+    .banner {
+      padding: 10px 14px; border-radius: 10px; font-size: 13px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px; margin-bottom: 14px;
+    }
+    .banner-warn { background: #fffbeb; border: 1px solid #fcd34d; color: #92400e; }
+    .banner-info { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e3a8a; }
+    .banner-err { background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; }
+
+    /* Table */
+    .table-wrap {
+      width: 100%; overflow-x: auto; border: 1px solid var(--border-light);
+      border-radius: 10px; background: #fff;
+    }
+    table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 12.5px; }
+    th, td {
+      padding: 9px 10px; border-bottom: 1px solid var(--border-light);
+      border-right: 1px solid #f1f5f9; text-align: left; vertical-align: top;
+      white-space: nowrap;
+    }
+    thead th {
+      background: #f8fafc; color: #1e293b; font-weight: 700;
+      position: sticky; top: 0; z-index: 4; border-bottom: 2px solid var(--border);
+    }
+    tbody tr:hover td { background: #f8fafc; }
+    .sticky-col-1 { position: sticky; left: 0; z-index: 3; background: #fff; }
+    .sticky-col-2 { position: sticky; left: 46px; z-index: 3; background: #fff; }
+    thead th.sticky-col-1, thead th.sticky-col-2 { z-index: 6; background: #f8fafc; }
+    .sticky-right { position: sticky; right: 0; z-index: 3; background: #fff; box-shadow: -4px 0 6px rgba(0,0,0,0.04); }
+    thead th.sticky-right { z-index: 6; background: #f8fafc; }
+
+    /* Mobile Cards */
+    .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 12px; }
+    .rec-card {
+      background: #fff; border: 1px solid var(--border-light); border-radius: 12px;
+      padding: 14px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 8px;
+    }
+    .rec-card-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; font-size: 12px; color: var(--muted); }
+    .progress-bar { height: 6px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, var(--navy), #2563eb); transition: width 0.25s; }
+
+    /* Filter Bar & Chips */
+    .filter-box { background: #f8fafc; border: 1px solid var(--border-light); border-radius: 10px; padding: 12px; margin-bottom: 14px; }
+    .filter-toggle-mob { display: none; width: 100%; justify-content: space-between; margin-bottom: 8px; }
+    .chips-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .chip {
+      display: inline-flex; align-items: center; gap: 5px; background: #e0e7ff;
+      color: #1e3a8a; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px;
+    }
+    .chip button { border: none; background: transparent; color: #1e3a8a; cursor: pointer; font-weight: 800; padding: 0 2px; }
+
+    /* Timeline */
+    .timeline { display: flex; flex-direction: column; gap: 10px; position: relative; padding-left: 22px; }
+    .timeline::before {
+      content: ''; position: absolute; left: 7px; top: 8px; bottom: 8px;
+      width: 2px; background: #cbd5e1;
+    }
+    .tl-item { position: relative; padding: 8px 12px; border-radius: 8px; border: 1px solid var(--border-light); background: #fff; }
+    .tl-item.done { border-color: #a7f3d0; background: #f0fdf4; }
+    .tl-dot {
+      position: absolute; left: -21px; top: 12px; width: 14px; height: 14px;
+      border-radius: 50%; background: #cbd5e1; border: 2px solid #fff;
+      box-shadow: 0 0 0 2px #cbd5e1;
+    }
+    .tl-item.done .tl-dot { background: #10b981; box-shadow: 0 0 0 2px #10b981; }
+
+    /* Auth Card */
+    .auth-card { max-width: 440px; margin: 14px auto; padding: 22px; border-top: 4px solid var(--navy); }
+    .strength-bar { height: 6px; border-radius: 999px; background: #e2e8f0; overflow: hidden; margin-top: 4px; }
+    .strength-fill { height: 100%; width: 0; transition: all 0.2s; }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.6);
+      z-index: 60; display: none; align-items: center; justify-content: center;
+      padding: 12px; overflow-y: auto;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: #fff; border-radius: 14px; width: 100%; max-width: 860px;
+      max-height: 92vh; display: flex; flex-direction: column; overflow: hidden;
+      box-shadow: var(--shadow-lg); border: 1px solid var(--border);
+    }
+    .modal-box.sm { max-width: 520px; }
+    .modal-head {
+      background: var(--navy); color: #fff; padding: 13px 16px;
+      border-bottom: 3px solid var(--red); display: flex; align-items: center;
+      justify-content: space-between; gap: 10px; flex-shrink: 0;
+    }
+    .modal-head h3 { margin: 0; font-size: 15px; font-weight: 700; }
+    .modal-close {
+      border: none; background: rgba(255,255,255,0.16); color: #fff;
+      width: 30px; height: 30px; border-radius: 8px; cursor: pointer; font-weight: 700;
+    }
+    .modal-body { padding: 16px; overflow-y: auto; flex: 1; }
+    .modal-foot {
+      padding: 12px 16px; background: #f8fafc; border-top: 1px solid var(--border-light);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; flex-shrink: 0;
+    }
+
+    /* BS Date Picker Popup */
+    .bs-backdrop {
+      position: fixed; inset: 0; background: rgba(15,23,42,0.45); z-index: 80; display: none;
+    }
+    .bs-popup {
+      position: fixed; z-index: 85; background: #fff; border: 1px solid var(--border);
+      border-radius: 12px; box-shadow: var(--shadow-lg); width: 292px; padding: 12px;
+      display: none;
+    }
+    .bs-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 8px; }
+    .bs-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; text-align: center; }
+    .bs-wk { font-size: 11px; font-weight: 700; color: var(--muted); padding: 4px 0; }
+    .bs-day {
+      border: none; background: transparent; padding: 6px 0; border-radius: 6px;
+      font-size: 12px; font-weight: 600; cursor: pointer; color: var(--text);
+    }
+    .bs-day:hover { background: var(--navy-light); color: var(--navy); }
+    .bs-day.selected { background: var(--navy); color: #fff; }
+    .bs-day.today { border: 1px solid var(--red); color: var(--red); }
+
+    /* Toast */
+    .toast {
+      position: fixed; bottom: 18px; right: 18px; z-index: 95;
+      background: #0f172a; color: #fff; padding: 10px 16px; border-radius: 10px;
+      font-size: 13px; font-weight: 600; box-shadow: var(--shadow-lg);
+      display: none; max-width: 90vw;
+    }
+    .toast.show { display: block; }
+
+    /* Footer */
+    .site-footer {
+      background: #fff; border-top: 1px solid var(--border-light);
+      padding: 14px 0; font-size: 12px; color: var(--muted);
+    }
+
+    /* Responsive Mobile Rules */
+    @media (max-width: 767px) {
+      .brand-title { font-size: 15px; }
+      .filter-toggle-mob { display: flex; }
+      .filter-body-mob.collapsed { display: none; }
+      .modal-backdrop { padding: 6px; }
+      .modal-box { max-height: 96vh; border-radius: 12px; }
+      .bs-popup {
+        left: 50% !important; top: 50% !important;
+        transform: translate(-50%, -50%) !important;
+        width: min(92vw, 310px);
+      }
+      .sticky-col-1, .sticky-col-2, .sticky-right { position: static; box-shadow: none; }
+    }
+
+    /* Print */
+    @media print {
+      .no-print, .site-header, .tier-nav, .site-footer, .toast { display: none !important; }
+      body { background: #fff !important; }
+      .print-only-box { display: block !important; border: none !important; box-shadow: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header no-print">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-emblem" aria-hidden="true">🏛️</div>
+        <div>
+          <h1 class="brand-title" data-i18n="appTitle">भूमि समस्या समाधान आयोग — जिल्ला समिति</h1>
+          <p class="brand-sub" data-i18n="appSub">त्रि-स्तरीय फाइल ट्र्याकिङ तथा व्यवस्थापन प्रणाली</p>
+        </div>
+      </div>
+      <div class="header-controls">
+        <span class="status-pill" id="syncPill">
+          <span class="status-dot" id="syncDot"></span>
+          <span id="syncText">💾 Local Mode</span>
+        </span>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn active" id="langNe" onclick="setLang('ne')">नेपाली</button>
+          <button type="button" class="lang-btn" id="langEn" onclick="setLang('en')">English</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- TIER NAVIGATION -->
+  <nav class="tier-nav no-print">
+    <div class="container tier-tabs">
+      <button type="button" class="tier-tab active" id="tabPublic" onclick="switchTier('public')">
+        🔍 <span data-i18n="tierPublic">सर्वसाधारण पोर्टल</span>
+      </button>
+      <button type="button" class="tier-tab" id="tabOffice" onclick="switchTier('office')">
+        🏢 <span data-i18n="tierOffice">कार्यालय पोर्टल</span>
+      </button>
+      <button type="button" class="tier-tab" id="tabAdmin" onclick="switchTier('admin')">
+        🛡️ <span data-i18n="tierAdmin">जिल्ला समिति प्रशासन</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <main class="container main-wrap">
+
+    <!-- ==================== TIER 1: PUBLIC SELF-TRACKER ==================== -->
+    <section id="secPublic">
+      <div class="card hero-card no-print">
+        <h2 class="text-xl font-bold text-navy" style="margin:0 0 6px;" data-i18n="pubTitle">आफ्नो निवेदनको अवस्था जाँच गर्नुहोस्</h2>
+        <p class="text-sm text-muted" style="margin:0 0 16px;" data-i18n="pubDesc">निवेदन नं, नागरिकता नं वा मोबाइल नं प्रविष्ट गरी आफ्नो फाइलको हालको अवस्था हेर्नुहोस्।</p>
+        <form onsubmit="handlePublicSearch(event)" class="flex flex-wrap gap-2 justify-center" style="max-width:620px;margin:0 auto;">
+          <input type="text" id="pubQuery" class="input" style="flex:1;min-width:220px;" placeholder="निवेदन नं / ना.प्र.नं. / मोबाइल नं..." data-i18n-ph="pubPh" required />
+          <button type="submit" class="btn btn-primary" data-i18n="searchBtn">🔍 खोज्नुहोस्</button>
+          <button type="button" class="btn btn-outline" onclick="clearPublicSearch()" data-i18n="clearBtn">खाली</button>
+        </form>
+      </div>
+      <div id="pubResults"></div>
+    </section>
+
+    <!-- ==================== TIER 2: OFFICE PORTAL ==================== -->
+    <section id="secOffice" class="hidden">
+      <!-- Office Login -->
+      <div id="officeLoginBox" class="card auth-card">
+        <h2 class="text-lg font-bold text-navy" style="margin:0 0 4px;" data-i18n="offLoginTitle">कार्यालय पोर्टल लगइन</h2>
+        <p class="text-xs text-muted mb-4" data-i18n="offLoginSub">वडा, स्थानीय तह वा जिल्ला कार्यालयको प्रमाणित युजरनेम र पासवर्ड प्रयोग गर्नुहोस्।</p>
+        <div id="offLoginErr" class="banner banner-err hidden"></div>
+        <form onsubmit="handleOfficeLogin(event)" class="flex flex-col gap-3">
+          <div class="form-group">
+            <label class="form-label" data-i18n="username">युजरनेम <span class="req">*</span></label>
+            <input type="text" id="offUser" class="input" autocomplete="username" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" data-i18n="password">पासवर्ड <span class="req">*</span></label>
+            <input type="password" id="offPass" class="input" autocomplete="current-password" required />
+          </div>
+          <button type="submit" id="offLoginBtn" class="btn btn-primary w-full" data-i18n="loginBtn">लगइन गर्नुहोस्</button>
+        </form>
+      </div>
+
+      <!-- Office Dashboard -->
+      <div id="officeDash" class="hidden">
+        <div class="banner banner-info no-print">
+          <div>
+            <strong id="offSessionName"></strong>
+            <span class="badge b-blue" id="offSessionScope"></span>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" class="btn btn-sm btn-outline" onclick="openChangePassModal('office')" data-i18n="chgPass">🔑 पासवर्ड परिवर्तन</button>
+            <button type="button" class="btn btn-sm btn-soft-green" onclick="exportCSV('office')" data-i18n="exportCsv">📥 CSV निर्यात</button>
+            <button type="button" class="btn btn-sm btn-soft-blue" onclick="printOfficeReport()" data-i18n="printReport">🖨️ सारांश रिपोर्ट</button>
+            <button type="button" class="btn btn-sm btn-soft-red" onclick="logoutOffice()" data-i18n="logout">लगआउट</button>
+          </div>
+        </div>
+
+        <div id="offKpiGrid" class="kpi-grid no-print"></div>
+
+        <!-- Office Filters -->
+        <div class="filter-box no-print">
+          <button type="button" class="btn btn-outline filter-toggle-mob" onclick="toggleMobFilter('off')">
+            <span>🔎 <span data-i18n="filters">फिल्टर विकल्पहरू</span></span>
+            <span id="offFilterBadge" class="badge b-blue">0</span>
+          </button>
+          <div id="offFilterBody" class="filter-body-mob collapsed">
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label" data-i18n="keyword">खोजी (नाम/निवेदन/ना.प्र.नं.)</label>
+                <input type="text" id="offFSearch" class="input" oninput="renderOfficeView()" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" data-i18n="province">प्रदेश</label>
+                <select id="offFProv" class="select" onchange="onFilterProvChange('off')"></select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" data-i18n="district">जिल्ला</label>
+                <select id="offFDist" class="select" onchange="onFilterDistChange('off')"></select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" data-i18n="localLevel">स्थानीय तह</label>
+                <select id="offFLocal" class="select" onchange="onFilterLocalChange('off')"></select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" data-i18n="ward">वडा नं</label>
+                <select id="offFWard" class="select" onchange="renderOfficeView()"></select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" data-i18n="stage">चरण (अवस्था)</label>
+                <select id="offFStage" class="select" onchange="renderOfficeView()"></select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" data-i18n="dateFrom">प्राप्त मिति (देखि BS)</label>
+                <div class="date-wrap">
+                  <input type="text" id="offFDateFrom" class="input" placeholder="YYYY-MM-DD" onchange="renderOfficeView()" />
+                  <button type="button" class="date-trigger" onclick="openBSPicker('offFDateFrom')">📅</button>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" data-i18n="dateTo">प्राप्त मिति (सम्म BS)</label>
+                <div class="date-wrap">
+                  <input type="text" id="offFDateTo" class="input" placeholder="YYYY-MM-DD" onchange="renderOfficeView()" />
+                  <button type="button" class="date-trigger" onclick="openBSPicker('offFDateTo')">📅</button>
+                </div>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mt-3">
+              <div class="flex items-center gap-2">
+                <button type="button" class="btn btn-xs btn-outline" onclick="resetFilters('off')" data-i18n="resetFilters">फिल्टर रिसेट</button>
+                <span class="text-xs text-muted" id="offCountText"></span>
+              </div>
+              <div class="flex items-center gap-1">
+                <button type="button" class="btn btn-xs btn-outline" id="offViewCardBtn" onclick="setViewMode('off','card')">📇 कार्ड</button>
+                <button type="button" class="btn btn-xs btn-outline" id="offViewTableBtn" onclick="setViewMode('off','table')">📋 तालिका</button>
+              </div>
+            </div>
+            <div id="offActiveChips" class="chips-row"></div>
+          </div>
+        </div>
+
+        <div id="offListContainer"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TIER 3: DISTRICT COMMITTEE ADMIN ==================== -->
+    <section id="secAdmin" class="hidden">
+      <!-- Admin Login -->
+      <div id="adminLoginBox" class="card auth-card">
+        <h2 class="text-lg font-bold text-navy" style="margin:0 0 4px;" data-i18n="admLoginTitle">जिल्ला समिति प्रशासन लगइन</h2>
+        <p class="text-xs text-muted mb-4" data-i18n="admLoginSub">युजरनेम, पासवर्ड र २-चरणीय सुरक्षा PIN प्रविष्ट गर्नुहोस्।</p>
+        <div id="admLoginErr" class="banner banner-err hidden"></div>
+        <form onsubmit="handleAdminLogin(event)" class="flex flex-col gap-3">
+          <div class="form-group">
+            <label class="form-label" data-i18n="username">युजरनेम <span class="req">*</span></label>
+            <input type="text" id="admUser" class="input" autocomplete="username" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" data-i18n="password">पासवर्ड <span class="req">*</span></label>
+            <input type="password" id="admPass" class="input" autocomplete="current-password" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" data-i18n="secPin">सुरक्षा PIN (४–६ अंक) <span class="req">*</span></label>
+            <input type="password" id="admPin" class="input" inputmode="numeric" maxlength="6" required />
+          </div>
+          <button type="submit" id="admLoginBtn" class="btn btn-red w-full" data-i18n="loginBtn">लगइन गर्नुहोस्</button>
+        </form>
+      </div>
+
+      <!-- Admin Dashboard -->
+      <div id="adminDash" class="hidden">
+        <!-- Default Credentials Security Warning -->
+        <div id="defaultCredBanner" class="banner banner-warn hidden no-print">
+          <span>⚠️ <strong>सुरक्षा चेतावनी:</strong> तपाईं डिफल्ट सुपर एडमिन पासवर्ड/PIN प्रयोग गर्दै हुनुहुन्छ। कृपया तुरुन्तै परिवर्तन गर्नुहोस्।</span>
+          <div class="flex gap-2">
+            <button type="button" class="btn btn-xs btn-primary" onclick="openChangePassModal('admin')">पासवर्ड/PIN बदल्नुहोस्</button>
+            <button type="button" class="btn btn-xs btn-outline" onclick="document.getElementById('defaultCredBanner').classList.add('hidden')">✕</button>
+          </div>
+        </div>
+
+        <!-- Admin Session & Sub-Tabs Bar -->
+        <div class="card mb-3 no-print" style="padding:12px 14px;">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <strong id="admSessionName" class="text-navy"></strong>
+              <span class="badge b-red" id="admSessionRole"></span>
+              <div class="flex gap-1" style="margin-left:6px;">
+                <button type="button" class="btn btn-sm btn-primary" id="admSubRecBtn" onclick="switchAdminSub('records')">📁 फाइल व्यवस्थापन</button>
+                <button type="button" class="btn btn-sm btn-outline" id="admSubUsrBtn" onclick="switchAdminSub('users')">👥 प्रयोगकर्ता व्यवस्थापन</button>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" class="btn btn-sm btn-soft-amber" onclick="openAuditModal()">📜 गतिविधि लग <span id="auditBadge" class="badge b-amber">0</span></button>
+              <button type="button" class="btn btn-sm btn-soft-indigo" onclick="openCloudModal()">☁️ क्लाउड सेटिङ</button>
+              <button type="button" class="btn btn-sm btn-outline" onclick="openChangePassModal('admin')">🔑 पासवर्ड/PIN</button>
+              <button type="button" class="btn btn-sm btn-soft-red" onclick="logoutAdmin()">लगआउट</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ADMIN SUB-TAB 1: RECORDS -->
+        <div id="admRecordsPane">
+          <div id="admKpiGrid" class="kpi-grid no-print"></div>
+
+          <!-- Action Toolbar -->
+          <div class="card mb-3 no-print" style="padding:12px 14px;">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap gap-2">
+                <button type="button" class="btn btn-red" onclick="openRecordModal(null)">➕ नयाँ फाइल दर्ता</button>
+                <button type="button" class="btn btn-soft-blue" onclick="openBulkModal()">⚡ थोक अवस्था अद्यावधिक (<span id="bulkSelCount">0</span>)</button>
+                <button type="button" class="btn btn-soft-red" onclick="bulkDeleteSelected()">🗑️ छानिएका मेटाउनुहोस्</button>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" class="btn btn-sm btn-soft-green" onclick="exportCSV('admin')">📥 CSV निर्यात</button>
+                <button type="button" class="btn btn-sm btn-outline" onclick="downloadCSVTemplate()">📄 CSV नमूना</button>
+                <label class="btn btn-sm btn-outline" style="cursor:pointer;">
+                  📤 CSV आयात
+                  <input type="file" accept=".csv" class="hidden" onchange="importCSV(event)" />
+                </label>
+                <button type="button" class="btn btn-sm btn-outline" onclick="exportJSONBackup()">💾 JSON ब्याकअप</button>
+                <label class="btn btn-sm btn-outline" style="cursor:pointer;">
+                  ♻️ JSON रिस्टोर
+                  <input type="file" accept=".json" class="hidden" onchange="importJSONBackup(event)" />
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Admin Filters -->
+          <div class="filter-box no-print">
+            <button type="button" class="btn btn-outline filter-toggle-mob" onclick="toggleMobFilter('adm')">
+              <span>🔎 <span data-i18n="filters">फिल्टर विकल्पहरू</span></span>
+              <span id="admFilterBadge" class="badge b-blue">0</span>
+            </button>
+            <div id="admFilterBody" class="filter-body-mob collapsed">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label class="form-label" data-i18n="keyword">खोजी (नाम/निवेदन/ना.प्र.नं.)</label>
+                  <input type="text" id="admFSearch" class="input" oninput="renderAdminView()" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" data-i18n="province">प्रदेश</label>
+                  <select id="admFProv" class="select" onchange="onFilterProvChange('adm')"></select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" data-i18n="district">जिल्ला</label>
+                  <select id="admFDist" class="select" onchange="onFilterDistChange('adm')"></select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" data-i18n="localLevel">स्थानीय तह</label>
+                  <select id="admFLocal" class="select" onchange="onFilterLocalChange('adm')"></select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" data-i18n="ward">वडा नं</label>
+                  <select id="admFWard" class="select" onchange="renderAdminView()"></select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" data-i18n="stage">चरण (अवस्था)</label>
+                  <select id="admFStage" class="select" onchange="renderAdminView()"></select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" data-i18n="dateFrom">प्राप्त मिति (देखि BS)</label>
+                  <div class="date-wrap">
+                    <input type="text" id="admFDateFrom" class="input" placeholder="YYYY-MM-DD" onchange="renderAdminView()" />
+                    <button type="button" class="date-trigger" onclick="openBSPicker('admFDateFrom')">📅</button>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" data-i18n="dateTo">प्राप्त मिति (सम्म BS)</label>
+                  <div class="date-wrap">
+                    <input type="text" id="admFDateTo" class="input" placeholder="YYYY-MM-DD" onchange="renderAdminView()" />
+                    <button type="button" class="date-trigger" onclick="openBSPicker('admFDateTo')">📅</button>
+                  </div>
+                </div>
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mt-3">
+                <div class="flex items-center gap-2">
+                  <button type="button" class="btn btn-xs btn-outline" onclick="resetFilters('adm')" data-i18n="resetFilters">फिल्टर रिसेट</button>
+                  <span class="text-xs text-muted" id="admCountText"></span>
+                </div>
+                <div class="flex items-center gap-1">
+                  <button type="button" class="btn btn-xs btn-outline" id="admViewCardBtn" onclick="setViewMode('adm','card')">📇 कार्ड</button>
+                  <button type="button" class="btn btn-xs btn-outline" id="admViewTableBtn" onclick="setViewMode('adm','table')">📋 तालिका</button>
+                </div>
+              </div>
+              <div id="admActiveChips" class="chips-row"></div>
+            </div>
+          </div>
+
+          <div id="admListContainer"></div>
+        </div>
+
+        <!-- ADMIN SUB-TAB 2: USER MANAGEMENT -->
+        <div id="admUsersPane" class="hidden">
+          <div class="card mb-3">
+            <div class="card-header">
+              <div>
+                <h3 class="text-base font-bold text-navy" style="margin:0;">🏢 कार्यालय प्रयोगकर्ता (Office Portal Accounts)</h3>
+                <p class="text-xs text-muted" style="margin:2px 0 0;">जिल्ला, स्थानीय तह र वडा कार्यालयका लागि खाता निर्माण तथा व्यवस्थापन</p>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" onclick="openUserModal('office', null)">➕ नयाँ कार्यालय खाता</button>
+            </div>
+            <div id="officeUsersList"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="text-base font-bold text-red" style="margin:0;">🛡️ जिल्ला समिति प्रशासन प्रयोगकर्ता (Admin Accounts)</h3>
+                <p class="text-xs text-muted" style="margin:2px 0 0;">सुपर एडमिन र डाटा अपरेटर खाताहरू (२-चरणीय PIN सहित)</p>
+              </div>
+              <button type="button" class="btn btn-red btn-sm" onclick="openUserModal('admin', null)">➕ नयाँ एडमिन खाता</button>
+            </div>
+            <div id="adminUsersList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer no-print">
+    <div class="container flex flex-wrap items-center justify-between gap-2">
+      <span data-i18n="footerText">© भूमि समस्या समाधान आयोग — जिल्ला समिति | त्रि-स्तरीय फाइल ट्र्याकिङ प्रणाली</span>
+      <span id="footerSync">सिङ्क अवस्था: 💾 Local Mode</span>
+    </div>
+  </footer>
+
+  <!-- ==================== MODALS ==================== -->
+
+  <!-- 1. RECORD ADD / EDIT MODAL (ALL 20 FIELDS + PER-FIELD REMARKS) -->
+  <div id="recordModal" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="recModalTitle">नयाँ फाइल दर्ता</h3>
+        <div class="flex items-center gap-2">
+          <button type="button" class="btn btn-xs btn-outline" style="background:rgba(255,255,255,0.15);color:#fff;border-color:rgba(255,255,255,0.3);" onclick="toggleAllRemarksInForm()">💬 सबै कैफियत देखाउनुहोस्</button>
+          <button type="button" class="modal-close" onclick="closeModal('recordModal')">✕</button>
+        </div>
+      </div>
+      <form id="recordForm" onsubmit="saveRecord(event)" class="modal-body">
+        <input type="hidden" id="recId" />
+        <div class="text-xs font-bold text-navy mb-2">१. निवेदक र ठेगाना विवरण</div>
+        <div class="form-grid mb-4" id="recBasicFields"></div>
+        <div class="text-xs font-bold text-navy mb-2">२. कार्यप्रगति मितिहरू (विक्रम संवत् BS)</div>
+        <div class="form-grid mb-4" id="recDateFields"></div>
+        <div class="form-group">
+          <label class="form-label">२०. कैफियत (Overall Remarks)</label>
+          <textarea id="f_remarks" rows="2" class="textarea" placeholder="समग्र कैफियत लेख्नुहोस्..."></textarea>
+        </div>
+      </form>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-outline" onclick="closeModal('recordModal')">रद्द गर्नुहोस्</button>
+        <button type="submit" form="recordForm" class="btn btn-red">💾 सुरक्षित गर्नुहोस्</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. DETAIL / TIMELINE / PRINT SLIP MODAL -->
+  <div id="detailModal" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-head no-print">
+        <h3 id="detailModalTitle">फाइलको विस्तृत विवरण तथा प्रगति</h3>
+        <button type="button" class="modal-close" onclick="closeModal('detailModal')">✕</button>
+      </div>
+      <div class="modal-body print-only-box" id="detailModalBody"></div>
+      <div class="modal-foot no-print">
+        <button type="button" class="btn btn-outline" onclick="closeModal('detailModal')">बन्द गर्नुहोस्</button>
+        <button type="button" class="btn btn-primary" onclick="window.print()">🖨️ प्रिन्ट स्लिप</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. QUICK STATUS / BULK UPDATE MODAL -->
+  <div id="quickModal" class="modal-backdrop">
+    <div class="modal-box sm">
+      <div class="modal-head">
+        <h3 id="quickModalTitle">द्रुत अवस्था अद्यावधिक</h3>
+        <button type="button" class="modal-close" onclick="closeModal('quickModal')">✕</button>
+      </div>
+      <form onsubmit="saveQuickOrBulk(event)" class="modal-body flex flex-col gap-3">
+        <input type="hidden" id="quickMode" />
+        <input type="hidden" id="quickRecId" />
+        <p id="quickDesc" class="text-xs text-muted" style="margin:0;"></p>
+        <div class="form-group">
+          <label class="form-label">चरण / मिति क्षेत्र छान्नुहोस् <span class="req">*</span></label>
+          <select id="quickField" class="select" required></select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">मिति (BS YYYY-MM-DD) <span class="req">*</span></label>
+          <div class="date-wrap">
+            <input type="text" id="quickDate" class="input" placeholder="2083-01-15" required />
+            <button type="button" class="date-trigger" onclick="openBSPicker('quickDate')">📅</button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">उक्त चरणको कैफियत (वैकल्पिक)</label>
+          <input type="text" id="quickRemark" class="input" placeholder="वैकल्पिक कैफियत..." />
+        </div>
+        <div class="modal-foot" style="padding:10px 0 0;background:transparent;border:none;">
+          <button type="button" class="btn btn-outline" onclick="closeModal('quickModal')">रद्द</button>
+          <button type="submit" class="btn btn-primary">अद्यावधिक गर्नुहोस्</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 4. USER ADD / EDIT MODAL -->
+  <div id="userModal" class="modal-backdrop">
+    <div class="modal-box sm">
+      <div class="modal-head">
+        <h3 id="userModalTitle">नयाँ प्रयोगकर्ता</h3>
+        <button type="button" class="modal-close" onclick="closeModal('userModal')">✕</button>
+      </div>
+      <form id="userForm" onsubmit="saveUser(event)" class="modal-body flex flex-col gap-3">
+        <input type="hidden" id="uType" />
+        <input type="hidden" id="uId" />
+        <div class="form-group">
+          <label class="form-label">पूरा नाम / कार्यालयको नाम <span class="req">*</span></label>
+          <input type="text" id="uName" class="input" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label">युजरनेम <span class="req">*</span></label>
+          <input type="text" id="uUsername" class="input" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label">
+            <span>पासवर्ड <span id="uPassReq" class="req">*</span></span>
+            <button type="button" class="btn btn-xs btn-soft-blue" onclick="generateStrongPass('uPassword')">⚡ बलियो पासवर्ड</button>
+          </label>
+          <input type="text" id="uPassword" class="input" oninput="updateStrengthMeter(this.value, 'uStrengthFill', 'uStrengthTxt')" placeholder="सम्पादनमा खाली छाडे पुरानै रहनेछ" />
+          <div class="strength-bar"><div id="uStrengthFill" class="strength-fill"></div></div>
+          <span id="uStrengthTxt" class="text-xs text-muted"></span>
+        </div>
+        <div id="uAdminFields" class="hidden flex flex-col gap-3">
+          <div class="form-group">
+            <label class="form-label">सुरक्षा PIN (४–६ अंक)</label>
+            <input type="text" id="uPin" class="input" maxlength="6" placeholder="उदा: 2083" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">भूमिका (Role)</label>
+            <select id="uRole" class="select">
+              <option value="operator">डाटा अपरेटर (Operator)</option>
+              <option value="superadmin">सुपर एडमिन (Super Admin)</option>
+            </select>
+          </div>
+        </div>
+        <div id="uOfficeFields" class="hidden flex flex-col gap-3">
+          <div class="form-group">
+            <label class="form-label">कार्यालयको क्षेत्राधिकार (Scope) <span class="req">*</span></label>
+            <select id="uScope" class="select" onchange="onUserScopeChange()">
+              <option value="district">जिल्ला कार्यालय (District)</option>
+              <option value="local">स्थानीय तह (Municipality / Rural Mun.)</option>
+              <option value="ward">वडा कार्यालय (Ward Office)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">प्रदेश <span class="req">*</span></label>
+            <select id="uProv" class="select" onchange="onUserProvChange()"></select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">जिल्ला <span class="req">*</span></label>
+            <select id="uDist" class="select" onchange="onUserDistChange()"></select>
+          </div>
+          <div class="form-group" id="uLocalWrap">
+            <label class="form-label">स्थानीय तह</label>
+            <select id="uLocal" class="select"></select>
+          </div>
+          <div class="form-group" id="uWardWrap">
+            <label class="form-label">वडा नं</label>
+            <select id="uWard" class="select"></select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">अवस्था (Status)</label>
+          <select id="uStatus" class="select">
+            <option value="active">सक्रिय (Active)</option>
+            <option value="suspended">निलम्बित (Suspended)</option>
+          </select>
+        </div>
+      </form>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-outline" onclick="closeModal('userModal')">रद्द</button>
+        <button type="submit" form="userForm" class="btn btn-primary">सुरक्षित गर्नुहोस्</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. CHANGE PASSWORD / PIN MODAL -->
+  <div id="changePassModal" class="modal-backdrop">
+    <div class="modal-box sm">
+      <div class="modal-head">
+        <h3>🔑 पासवर्ड / PIN परिवर्तन</h3>
+        <button type="button" class="modal-close" onclick="closeModal('changePassModal')">✕</button>
+      </div>
+      <form onsubmit="saveChangedPassword(event)" class="modal-body flex flex-col gap-3">
+        <input type="hidden" id="cpTarget" />
+        <div class="form-group">
+          <label class="form-label">हालको पासवर्ड <span class="req">*</span></label>
+          <input type="password" id="cpOld" class="input" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label">नयाँ पासवर्ड <span class="req">*</span></label>
+          <input type="password" id="cpNew" class="input" oninput="updateStrengthMeter(this.value, 'cpStrengthFill', 'cpStrengthTxt')" required />
+          <div class="strength-bar"><div id="cpStrengthFill" class="strength-fill"></div></div>
+          <span id="cpStrengthTxt" class="text-xs text-muted"></span>
+        </div>
+        <div class="form-group hidden" id="cpPinWrap">
+          <label class="form-label">नयाँ सुरक्षा PIN (४–६ अंक, वैकल्पिक)</label>
+          <input type="password" id="cpPin" class="input" maxlength="6" inputmode="numeric" />
+        </div>
+        <div class="modal-foot" style="padding:10px 0 0;background:transparent;border:none;">
+          <button type="button" class="btn btn-outline" onclick="closeModal('changePassModal')">रद्द</button>
+          <button type="submit" class="btn btn-primary">परिवर्तन गर्नुहोस्</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 6. AUDIT LOG MODAL -->
+  <div id="auditModal" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>📜 प्रणाली गतिविधि लग (Audit Log)</h3>
+        <button type="button" class="modal-close" onclick="closeModal('auditModal')">✕</button>
+      </div>
+      <div class="modal-body" id="auditModalBody"></div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-outline" onclick="closeModal('auditModal')">बन्द गर्नुहोस्</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7. CLOUD SETUP MODAL -->
+  <div id="cloudModal" class="modal-backdrop">
+    <div class="modal-box sm">
+      <div class="modal-head">
+        <h3>☁️ क्लाउड डाटाबेस सेटिङ (Google Sites Sync)</h3>
+        <button type="button" class="modal-close" onclick="closeModal('cloudModal')">✕</button>
+      </div>
+      <div class="modal-body flex flex-col gap-3">
+        <div class="banner banner-info" style="margin:0;">
+          <span id="cloudModalStatus">अवस्था: 💾 Local Mode</span>
+        </div>
+        <p class="text-xs text-muted" style="margin:0;">
+          सर्वसाधारण, कार्यालय र जिल्ला समितिबीच लाइभ डाटा साझेदारी गर्न Firebase Console बाट प्राप्त <code>firebaseConfig</code> JSON यहाँ पेस्ट गर्नुहोस् (वा कोडको माथि <code>CUSTOM_FIREBASE_CONFIG</code> मा राख्नुहोस्)।
+        </p>
+        <textarea id="cloudConfigText" rows="6" class="textarea" style="font-family:monospace;font-size:12px;" placeholder='{"apiKey":"...","authDomain":"...","projectId":"...","appId":"..."}'></textarea>
+        <div id="cloudErr" class="banner banner-err hidden" style="margin:0;"></div>
+      </div>
+      <div class="modal-foot" style="justify-content:space-between;">
+        <button type="button" class="btn btn-sm btn-outline" onclick="disconnectCloud()">Local Mode मा फर्काउनुहोस्</button>
+        <div class="flex gap-2">
+          <button type="button" class="btn btn-sm btn-outline" onclick="closeModal('cloudModal')">बन्द</button>
+          <button type="button" class="btn btn-sm btn-red" onclick="connectCloudFromModal()">जडान गर्नुहोस्</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 8. CONFIRM DIALOG MODAL (NO BROWSER alert/confirm) -->
+  <div id="confirmModal" class="modal-backdrop">
+    <div class="modal-box sm" style="max-width:400px;">
+      <div class="modal-head">
+        <h3>पुष्टि गर्नुहोस्</h3>
+        <button type="button" class="modal-close" onclick="closeModal('confirmModal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <p id="confirmMsg" class="text-sm" style="margin:0;"></p>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-outline" onclick="closeModal('confirmModal')">रद्द</button>
+        <button type="button" class="btn btn-red" id="confirmOkBtn">पक्का छ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- BIKRAM SAMBAT (BS) NEPALI DATE PICKER -->
+  <div id="bsBackdrop" class="bs-backdrop" onclick="closeBSPicker()"></div>
+  <div id="bsPopup" class="bs-popup">
+    <div class="bs-head">
+      <button type="button" class="btn btn-xs btn-outline" onclick="bsStepMonth(-1)">◀</button>
+      <div class="flex gap-1">
+        <select id="bsYearSel" class="select" style="padding:3px 6px;font-size:12px;" onchange="renderBSGrid()"></select>
+        <select id="bsMonthSel" class="select" style="padding:3px 6px;font-size:12px;" onchange="renderBSGrid()"></select>
+      </div>
+      <button type="button" class="btn btn-xs btn-outline" onclick="bsStepMonth(1)">▶</button>
+    </div>
+    <div class="bs-grid" id="bsWeekRow"></div>
+    <div class="bs-grid mt-2" id="bsDaysGrid"></div>
+    <div class="flex justify-between mt-3">
+      <button type="button" class="btn btn-xs btn-soft-blue" onclick="bsSelectToday()">आज (Today)</button>
+      <div class="flex gap-1">
+        <button type="button" class="btn btn-xs btn-outline" onclick="bsClearDate()">खाली</button>
+        <button type="button" class="btn btn-xs btn-outline" onclick="closeBSPicker()">बन्द</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast"></div>
+
+  <!-- ==================== APPLICATION SCRIPT (SYNCHRONOUS, SELF-CONTAINED) ==================== -->
+  <script>
+    /**
+     * =========================================================================
+     * GOOGLE SITES PUBLISHING — PRE-CONFIGURED FIREBASE CLOUD CONFIG
+     * =========================================================================
+     */
+    const CUSTOM_FIREBASE_CONFIG = {
+      apiKey: "AIzaSyB9fFyQd2bfNa7hEs66O8-LTS1qDwc2N_k",
+      authDomain: "lirc-track.firebaseapp.com",
+      projectId: "lirc-track",
+      storageBucket: "lirc-track.firebasestorage.app",
+      messagingSenderId: "145130500683",
+      appId: "1:145130500683:web:7867387e7ae397d31a13ce",
+      measurementId: "G-TKWDG9JD7C"
+    };
+
+    // Google Sites-safe string validators (zero regex literals)
+    function isAllDigits(str) {
+      if (!str || str.length === 0) return false;
+      for (let i = 0; i < str.length; i++) {
+        const c = str.charCodeAt(i);
+        if (c < 48 || c > 57) return false;
+      }
+      return true;
+    }
+    function isValidPin(pin) {
+      return pin.length >= 4 && pin.length <= 6 && isAllDigits(pin);
+    }
+    function parseCSVLine(line) {
+      const cols = [];
+      let cur = '';
+      let inQuotes = false;
+      for (let i = 0; i < line.length; i++) {
+        const ch = line[i];
+        if (inQuotes) {
+          if (ch === '"') {
+            if (i + 1 < line.length && line[i + 1] === '"') {
+              cur += '"';
+              i++;
+            } else {
+              inQuotes = false;
+            }
+          } else {
+            cur += ch;
+          }
+        } else {
+          if (ch === '"') {
+            inQuotes = true;
+          } else if (ch === ',') {
+            cols.push(cur.trim());
+            cur = '';
+          } else {
+            cur += ch;
+          }
+        }
+      }
+      cols.push(cur.trim());
+      return cols;
+    }
+
+    // =========================================================================
+    // 1. SAFE STORAGE & PURE-JS SHA-256 (WORKS IN SANDBOXED IFRAMES & FILE://)
+    // =========================================================================
+    const safeStorage = (() => {
+      const mem = {};
+      return {
+        get(k) {
+          try { const v = window.localStorage.getItem(k); if (v !== null) return v; } catch (_) {}
+          try { const v = window.sessionStorage.getItem(k); if (v !== null) return v; } catch (_) {}
+          return mem[k] !== undefined ? mem[k] : null;
+        },
+        set(k, v) {
+          mem[k] = v;
+          try { window.localStorage.setItem(k, v); } catch (_) {}
+          try { window.sessionStorage.setItem(k, v); } catch (_) {}
+        },
+        remove(k) {
+          delete mem[k];
+          try { window.localStorage.removeItem(k); } catch (_) {}
+          try { window.sessionStorage.removeItem(k); } catch (_) {}
+        }
+      };
+    })();
+
+    // Pure-JS SHA-256 (deterministic everywhere, zero WebCrypto dependency)
+    function sha256(str) {
+      const K = [
+        0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+        0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+        0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+        0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+        0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+        0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+        0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+        0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+      ];
+      const bytes = [];
+      for (let i = 0; i < str.length; i++) {
+        let c = str.charCodeAt(i);
+        if (c < 128) bytes.push(c);
+        else if (c < 2048) bytes.push((c >> 6) | 192, (c & 63) | 128);
+        else bytes.push((c >> 12) | 224, ((c >> 6) & 63) | 128, (c & 63) | 128);
+      }
+      const l = bytes.length * 8;
+      bytes.push(0x80);
+      while ((bytes.length % 64) !== 56) bytes.push(0);
+      for (let i = 7; i >= 0; i--) bytes.push((l >>> (i * 8)) & 0xff);
+      let H = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+      const rotr = (n, x) => (x >>> n) | (x << (32 - n));
+      for (let i = 0; i < bytes.length; i += 64) {
+        const W = new Array(64);
+        for (let t = 0; t < 16; t++) {
+          W[t] = (bytes[i+t*4]<<24)|(bytes[i+t*4+1]<<16)|(bytes[i+t*4+2]<<8)|bytes[i+t*4+3];
+        }
+        for (let t = 16; t < 64; t++) {
+          const s0 = rotr(7,W[t-15]) ^ rotr(18,W[t-15]) ^ (W[t-15]>>>3);
+          const s1 = rotr(17,W[t-2]) ^ rotr(19,W[t-2]) ^ (W[t-2]>>>10);
+          W[t] = (W[t-16] + s0 + W[t-7] + s1) | 0;
+        }
+        let [a,b,c,d,e,f,g,h] = H;
+        for (let t = 0; t < 64; t++) {
+          const S1 = rotr(6,e) ^ rotr(11,e) ^ rotr(25,e);
+          const ch = (e & f) ^ ((~e) & g);
+          const t1 = (h + S1 + ch + K[t] + W[t]) | 0;
+          const S0 = rotr(2,a) ^ rotr(13,a) ^ rotr(22,a);
+          const maj = (a & b) ^ (a & c) ^ (b & c);
+          const t2 = (S0 + maj) | 0;
+          h=g; g=f; f=e; e=(d+t1)|0; d=c; c=b; b=a; a=(t1+t2)|0;
+        }
+        H = [(H[0]+a)|0,(H[1]+b)|0,(H[2]+c)|0,(H[3]+d)|0,(H[4]+e)|0,(H[5]+f)|0,(H[6]+g)|0,(H[7]+h)|0];
+      }
+      return H.map(x => ('00000000' + (x >>> 0).toString(16)).slice(-8)).join('');
+    }
+    const SALT = 'LIRC_NEPAL_2083_SALT_';
+    function hashSecret(val) { return sha256(SALT + String(val)); }
+
+    // =========================================================================
+    // 2. COMPLETE NEPAL 7 PROVINCES / 77 DISTRICTS / 753 LOCAL LEVELS
+    // =========================================================================
+    const NEPAL_DATA = {
+      "कोशी प्रदेश": {
+        "ताप्लेजुङ": "फुङलिङ नगरपालिका|आठराई त्रिवेणी गाउँपालिका|सिदिङ्वा गाउँपालिका|फक्ताङलुङ गाउँपालिका|मिक्वाखोला गाउँपालिका|मेरिङदेन गाउँपालिका|मैवाखोला गाउँपालिका|पाथीभरा याङवरक गाउँपालिका|सिरिजङ्घा गाउँपालिका",
+        "पाँचथर": "फिदिम नगरपालिका|फालेलुङ गाउँपालिका|फाल्गुनन्द गाउँपालिका|हिलिहाङ गाउँपालिका|कुम्मायक गाउँपालिका|मिक्लाजुङ गाउँपालिका|तुम्बेवा गाउँपालिका|याङवरक गाउँपालिका",
+        "इलाम": "इलाम नगरपालिका|देउमाई नगरपालिका|माई नगरपालिका|सूर्योदय नगरपालिका|फाकफोकथुम गाउँपालिका|माईजोगमाई गाउँपालिका|माङसेबुङ गाउँपालिका|रोङ गाउँपालिका|सन्दकपुर गाउँपालिका|चुलाचुली गाउँपालिका",
+        "झापा": "मेचीनगर नगरपालिका|दमक नगरपालिका|कन्काई नगरपालिका|भद्रपुर नगरपालिका|अर्जुनधारा नगरपालिका|शिवसताक्षी नगरपालिका|गौरादह नगरपालिका|बिर्तामोड नगरपालिका|कमल गाउँपालिका|गौरीगञ्ज गाउँपालिका|बाह्रदशी गाउँपालिका|झापा गाउँपालिका|बुद्धशान्ति गाउँपालिका|हल्दिबारी गाउँपालिका|कचनकवल गाउँपालिका",
+        "मोरङ": "विराटनगर महानगरपालिका|बेलबारी नगरपालिका|लेटाङ नगरपालिका|पथरी शनिश्चरे नगरपालिका|रंगेली नगरपालिका|रतुवामाई नगरपालिका|सुनवर्षी नगरपालिका|उर्लाबारी नगरपालिका|सुन्दरहरैंचा नगरपालिका|बुढीगंगा गाउँपालिका|धनपालथान गाउँपालिका|ग्रामथान गाउँपालिका|जहदा गाउँपालिका|कानेपोखरी गाउँपालिका|कटहरी गाउँपालिका|केराबारी गाउँपालिका|मिक्लाजुङ गाउँपालिका",
+        "सुनसरी": "इटहरी उपमहानगरपालिका|धरान उपमहानगरपालिका|इनरुवा नगरपालिका|दुहबी नगरपालिका|रामधुनी नगरपालिका|बराहक्षेत्र नगरपालिका|देवानगञ्ज गाउँपालिका|कोशी गाउँपालिका|गढी गाउँपालिका|बर्जु गाउँपालिका|भोक्राहा नरसिंह गाउँपालिका|हरिनगर गाउँपालिका",
+        "धनकुटा": "पाख्रिबास नगरपालिका|धनकुटा नगरपालिका|महालक्ष्मी नगरपालिका|साँगुरीगढी गाउँपालिका|खाल्सा छिन्ताङ सहिदभूमि गाउँपालिका|छथर जोरपाटी गाउँपालिका|चौबिसे गाउँपालिका",
+        "तेह्रथुम": "म्याङलुङ नगरपालिका|लालीगुराँस नगरपालिका|आठराई गाउँपालिका|छथर गाउँपालिका|फेदाप गाउँपालिका|मेन्छ्यायेम गाउँपालिका",
+        "संखुवासभा": "चैनपुर नगरपालिका|धर्मदेवी नगरपालिका|खाँदबारी नगरपालिका|मादी नगरपालिका|पाँचखपन नगरपालिका|भोटखोला गाउँपालिका|चिचिला गाउँपालिका|मकालु गाउँपालिका|सभापोखरी गाउँपालिका|सिलिचोङ गाउँपालिका",
+        "भोजपुर": "भोजपुर नगरपालिका|षडानन्द नगरपालिका|ट्याम्केमैयुङ गाउँपालिका|रामप्रसाद राई गाउँपालिका|अरुण गाउँपालिका|पौवादुङमा गाउँपालिका|साल्पासिलिछो गाउँपालिका|आमचोक गाउँपालिका|हतुवागढी गाउँपालिका",
+        "सोलुखुम्बु": "सोलुदुधकुण्ड नगरपालिका|माप्य दुधकोशी गाउँपालिका|खुम्बु पासाङल्हामु गाउँपालिका|थुलुङ दुधकोशी गाउँपालिका|नेचासल्यान गाउँपालिका|महाकुलुङ गाउँपालिका|लिखु पिके गाउँपालिका|सोताङ गाउँपालिका",
+        "ओखलढुङ्गा": "सिद्धिचरण नगरपालिका|खिजिदेम्बा गाउँपालिका|चम्पादेवी गाउँपालिका|चिशंखुगढी गाउँपालिका|मानेभञ्ज्याङ गाउँपालिका|मोलुङ गाउँपालिका|लिखु गाउँपालिका|सुनकोशी गाउँपालिका",
+        "खोटाङ": "हलेसी तुवाचुङ नगरपालिका|दिक्तेल रुपाकोट मझुवागढी नगरपालिका|ऐसेलुखर्क गाउँपालिका|रावा बेसी गाउँपालिका|जन्तेढुङ्गा गाउँपालिका|खोटेहाङ गाउँपालिका|केपिलासगढी गाउँपालिका|दिप्रुङ चुइचुम्मा गाउँपालिका|साकेला गाउँपालिका|बराहपोखरी गाउँपालिका",
+        "उदयपुर": "कटारी नगरपालिका|चौदण्डीगढी नगरपालिका|त्रियुगा नगरपालिका|बेलका नगरपालिका|उदयपुरगढी गाउँपालिका|ताप्ली गाउँपालिका|रौतामाई गाउँपालिका|लिम्चुङबुङ गाउँपालिका"
+      },
+      "मधेश प्रदेश": {
+        "सप्तरी": "राजविराज नगरपालिका|कञ्चनरूप नगरपालिका|डाक्नेश्वरी नगरपालिका|बोदेबरसाइन नगरपालिका|खडक नगरपालिका|शम्भुनाथ नगरपालिका|सुरुङ्गा नगरपालिका|हनुमाननगर कङ्कालिनी नगरपालिका|सप्तकोशी नगरपालिका|अग्निसाइर कृष्णासवरन गाउँपालिका|छिन्नमस्ता गाउँपालिका|महादेवा गाउँपालिका|तिरहुत गाउँपालिका|तिलाठी कोइलाडी गाउँपालिका|रूपनी गाउँपालिका|विष्णुपुर गाउँपालिका|बलान बिहुल गाउँपालिका|राजगढ गाउँपालिका",
+        "सिराहा": "लहान नगरपालिका|धनगढीमाई नगरपालिका|सिराहा नगरपालिका|गोलबजार नगरपालिका|मिर्चैया नगरपालिका|कल्याणपुर नगरपालिका|कर्जन्हा नगरपालिका|सुखीपुर नगरपालिका|भगवानपुर गाउँपालिका|औरही गाउँपालिका|विष्णुपुर गाउँपालिका|बरियारपट्टी गाउँपालिका|लक्ष्मीपुर पतारी गाउँपालिका|नरहा गाउँपालिका|सखुवानन्कारकट्टी गाउँपालिका|अर्नमा गाउँपालिका|नवराजपुर गाउँपालिका",
+        "धनुषा": "जनकपुरधाम उपमहानगरपालिका|क्षीरेश्वरनाथ नगरपालिका|गणेशमान चारनाथ नगरपालिका|धनुषाधाम नगरपालिका|नगराइन नगरपालिका|विदेह नगरपालिका|मिथिला नगरपालिका|शहीदनगर नगरपालिका|सबैला नगरपालिका|कमला नगरपालिका|मिथिला बिहारी नगरपालिका|हंसपुर नगरपालिका|जनकनन्दिनी गाउँपालिका|बटेश्वर गाउँपालिका|मुखियापट्टी मुसहरनिया गाउँपालिका|लक्ष्मीनिया गाउँपालिका|औरही गाउँपालिका|धनौजी गाउँपालिका",
+        "महोत्तरी": "जलेश्वर नगरपालिका|बर्दिबास नगरपालिका|गौशाला नगरपालिका|लोहारपट्टी नगरपालिका|रामगोपालपुर नगरपालिका|मनरा शिसवा नगरपालिका|मटिहानी नगरपालिका|भँगाहा नगरपालिका|बलवा नगरपालिका|औरही नगरपालिका|एकडारा गाउँपालिका|सोनमा गाउँपालिका|साम्सी गाउँपालिका|महोत्तरी गाउँपालिका|पिपरा गाउँपालिका",
+        "सर्लाही": "ईश्वरपुर नगरपालिका|मलंगवा नगरपालिका|लालबन्दी नगरपालिका|हरिपुर नगरपालिका|हरिवन नगरपालिका|हरिपूर्वा नगरपालिका|बरहथवा नगरपालिका|बलरा नगरपालिका|गोडैता नगरपालिका|बागमती नगरपालिका|कविलासी नगरपालिका|चक्रघट्टा गाउँपालिका|चन्द्रनगर गाउँपालिका|धनकौल गाउँपालिका|ब्रह्मपुरी गाउँपालिका|रामनगर गाउँपालिका|विष्णु गाउँपालिका|कौडेना गाउँपालिका|पर्सा गाउँपालिका|बसबरिया गाउँपालिका",
+        "रौतहट": "चन्द्रपुर नगरपालिका|गरुडा नगरपालिका|गौर नगरपालिका|बौधीमाई नगरपालिका|वृन्दावन नगरपालिका|देवाही गोनाही नगरपालिका|गढीमाई नगरपालिका|गुजरा नगरपालिका|कटहरिया नगरपालिका|माधव नारायण नगरपालिका|मौलापुर नगरपालिका|परोहा नगरपालिका|फतुवा विजयपुर नगरपालिका|ईशनाथ नगरपालिका|राजपुर नगरपालिका|राजदेवी नगरपालिका|दुर्गा भगवती गाउँपालिका|यमुनामाई गाउँपालिका",
+        "बारा": "कलैया उपमहानगरपालिका|जितपुरसिमरा उपमहानगरपालिका|कोल्हवी नगरपालिका|निजगढ नगरपालिका|महागढीमाई नगरपालिका|सिम्रौनगढ नगरपालिका|पचरौता नगरपालिका|आदर्श कोटवाल गाउँपालिका|करैयामाई गाउँपालिका|देवताल गाउँपालिका|परवानीपुर गाउँपालिका|प्रसौनी गाउँपालिका|फेटा गाउँपालिका|बारागढी गाउँपालिका|सुवर्ण गाउँपालिका|विश्रामपुर गाउँपालिका",
+        "पर्सा": "वीरगञ्ज महानगरपालिका|पोखरिया नगरपालिका|बहुदरमाई नगरपालिका|पर्सागढी नगरपालिका|ठोरी गाउँपालिका|जिराभवानी गाउँपालिका|धोबिनी गाउँपालिका|छिपहरमाई गाउँपालिका|जगरनाथपुर गाउँपालिका|पटेर्वा सुगौली गाउँपालिका|सखुवा प्रसौनी गाउँपालिका|पकाहा मैनपुर गाउँपालिका|कालिकामाई गाउँपालिका|बिन्दबासिनी गाउँपालिका"
+      },
+      "बागमती प्रदेश": {
+        "दोलखा": "जिरी नगरपालिका|भीमेश्वर नगरपालिका|कालिञ्चोक गाउँपालिका|गौरीशंकर गाउँपालिका|तामाकोशी गाउँपालिका|मेलुङ गाउँपालिका|विगु गाउँपालिका|वैतेश्वर गाउँपालिका|शैलुङ गाउँपालिका",
+        "सिन्धुपाल्चोक": "चौतारा साँगाचोकगढी नगरपालिका|बाह्रबिसे नगरपालिका|मेलम्ची नगरपालिका|इन्द्रावती गाउँपालिका|जुगल गाउँपालिका|पाँचपोखरी थाङपाल गाउँपालिका|बलेफी गाउँपालिका|भोटेकोशी गाउँपालिका|लिसंखु पाखर गाउँपालिका|सुनकोशी गाउँपालिका|हेलम्बु गाउँपालिका|त्रिपुरासुन्दरी गाउँपालिका",
+        "रसुवा": "उत्तरगया गाउँपालिका|कालिका गाउँपालिका|गोसाइँकुण्ड गाउँपालिका|नौकुण्ड गाउँपालिका|आमाछोदिङमो गाउँपालिका",
+        "धादिङ": "धुनिवेशी नगरपालिका|नीलकण्ठ नगरपालिका|खनियाबास गाउँपालिका|गजुरी गाउँपालिका|गल्छी गाउँपालिका|गंगाजमुना गाउँपालिका|ज्वालामुखी गाउँपालिका|थाक्रे गाउँपालिका|नेत्रावती डबजोङ गाउँपालिका|बेनीघाट रोराङ गाउँपालिका|रुबी भ्याली गाउँपालिका|सिद्धलेक गाउँपालिका|त्रिपुरासुन्दरी गाउँपालिका",
+        "नुवाकोट": "विदुर नगरपालिका|बेलकोटगढी नगरपालिका|ककनी गाउँपालिका|किस्पाङ गाउँपालिका|तादी गाउँपालिका|तारकेश्वर गाउँपालिका|दुप्चेश्वर गाउँपालिका|पञ्चकन्या गाउँपालिका|म्यागङ गाउँपालिका|लिखु गाउँपालिका|शिवपुरी गाउँपालिका|सूर्यगढी गाउँपालिका",
+        "काठमाडौँ": "काठमाडौँ महानगरपालिका|कागेश्वरी मनोहरा नगरपालिका|कीर्तिपुर नगरपालिका|गोकर्णेश्वर नगरपालिका|चन्द्रागिरि नगरपालिका|टोखा नगरपालिका|तारकेश्वर नगरपालिका|दक्षिणकाली नगरपालिका|नागार्जुन नगरपालिका|बूढानीलकण्ठ नगरपालिका|शङ्खरापुर नगरपालिका",
+        "भक्तपुर": "चाँगुनारायण नगरपालिका|भक्तपुर नगरपालिका|मध्यपुर थिमी नगरपालिका|सूर्यविनायक नगरपालिका",
+        "ललितपुर": "ललितपुर महानगरपालिका|गोदावरी नगरपालिका|महालक्ष्मी नगरपालिका|कोन्ज्योसोम गाउँपालिका|बागमती गाउँपालिका|महाङ्काल गाउँपालिका",
+        "काभ्रेपलाञ्चोक": "धुलिखेल नगरपालिका|बनेपा नगरपालिका|पनौती नगरपालिका|पाँचखाल नगरपालिका|नमोबुद्ध नगरपालिका|मण्डनदेउपुर नगरपालिका|खानीखोला गाउँपालिका|चौरीदेउराली गाउँपालिका|तेमाल गाउँपालिका|बेथानचोक गाउँपालिका|भुम्लु गाउँपालिका|महाभारत गाउँपालिका|रोशी गाउँपालिका",
+        "रामेछाप": "मन्थली नगरपालिका|रामेछाप नगरपालिका|उमाकुण्ड गाउँपालिका|खाँडादेवी गाउँपालिका|गोकुलगंगा गाउँपालिका|दोरम्बा शैलुङ गाउँपालिका|लिखु तामाकोशी गाउँपालिका|सुनापति गाउँपालिका",
+        "सिन्धुली": "कमलामाई नगरपालिका|दुधौली नगरपालिका|गोलञ्जोर गाउँपालिका|घ्याङलेख गाउँपालिका|तीनपाटन गाउँपालिका|फिक्कल गाउँपालिका|मरिण गाउँपालिका|सुनकोशी गाउँपालिका|हरिहरपुरगढी गाउँपालिका",
+        "मकवानपुर": "हेटौँडा उपमहानगरपालिका|थाहा नगरपालिका|इन्द्रसरोवर गाउँपालिका|कैलाश गाउँपालिका|बकैया गाउँपालिका|बागमती गाउँपालिका|भीमफेदी गाउँपालिका|मकवानपुरगढी गाउँपालिका|मनहरी गाउँपालिका|राक्सिराङ गाउँपालिका",
+        "चितवन": "भरतपुर महानगरपालिका|कालिका नगरपालिका|खैरहनी नगरपालिका|माडी नगरपालिका|रत्ननगर नगरपालिका|राप्ती नगरपालिका|इच्छाकामना गाउँपालिका"
+      },
+      "गण्डकी प्रदेश": {
+        "गोरखा": "गोरखा नगरपालिका|पालुङटार नगरपालिका|सुलिकोट गाउँपालिका|सिरानचोक गाउँपालिका|अजिरकोट गाउँपालिका|आरुघाट गाउँपालिका|गण्डकी गाउँपालिका|चुमनुब्री गाउँपालिका|धार्चे गाउँपालिका|भीमसेनथापा गाउँपालिका|सहिद लखन गाउँपालिका",
+        "मनाङ": "चामे गाउँपालिका|नासोँ गाउँपालिका|नार्पा भूमि गाउँपालिका|मनाङ ङिस्याङ गाउँपालिका",
+        "मुस्ताङ": "घरपझोङ गाउँपालिका|थासाङ गाउँपालिका|दालोमे गाउँपालिका|लोमन्थाङ गाउँपालिका|वारागुङ मुक्तिक्षेत्र गाउँपालिका",
+        "म्याग्दी": "बेनी नगरपालिका|अन्नपूर्ण गाउँपालिका|धवलागिरी गाउँपालिका|मंगला गाउँपालिका|मालिका गाउँपालिका|रघुगंगा गाउँपालिका",
+        "कास्की": "पोखरा महानगरपालिका|अन्नपूर्ण गाउँपालिका|माछापुच्छ्रे गाउँपालिका|मादी गाउँपालिका|रूपा गाउँपालिका",
+        "लमजुङ": "बेसीशहर नगरपालिका|मध्यनेपाल नगरपालिका|राइनास नगरपालिका|सुन्दरबजार नगरपालिका|क्व्होलासोथार गाउँपालिका|दूधपोखरी गाउँपालिका|दोर्दी गाउँपालिका|मर्स्याङ्दी गाउँपालिका",
+        "तनहुँ": "भानु नगरपालिका|भीमाद नगरपालिका|व्यास नगरपालिका|शुक्लागण्डकी नगरपालिका|आँबुखैरेनी गाउँपालिका|ऋषिङ गाउँपालिका|घिरिङ गाउँपालिका|देवघाट गाउँपालिका|म्याग्दे गाउँपालिका|बन्दीपुर गाउँपालिका",
+        "नवलपरासी पूर्व": "कावासोती नगरपालिका|गैँडाकोट नगरपालिका|देवचुली नगरपालिका|मध्यविन्दु नगरपालिका|बौदीकाली गाउँपालिका|बुलिङटार गाउँपालिका|विनयी त्रिवेणी गाउँपालिका|हुप्सेकोट गाउँपालिका",
+        "स्याङ्जा": "गल्याङ नगरपालिका|चापाकोट नगरपालिका|पुतलीबजार नगरपालिका|भीरकोट नगरपालिका|वालिङ नगरपालिका|अर्जुनचौपारी गाउँपालिका|आँधीखोला गाउँपालिका|कालीगण्डकी गाउँपालिका|फेदीखोला गाउँपालिका|बिरुवा गाउँपालिका|हरिनास गाउँपालिका",
+        "पर्वत": "कुश्मा नगरपालिका|फलेवास नगरपालिका|जलजला गाउँपालिका|पैयूँ गाउँपालिका|महाशिला गाउँपालिका|मोदी गाउँपालिका|विहादी गाउँपालिका",
+        "बागलुङ": "बागलुङ नगरपालिका|गलकोट नगरपालिका|जैमिनी नगरपालिका|ढोरपाटन नगरपालिका|काठेखोला गाउँपालिका|तमानखोला गाउँपालिका|ताराखोला गाउँपालिका|निसीखोला गाउँपालिका|बडिगाड गाउँपालिका|बरेङ गाउँपालिका"
+      },
+      "लुम्बिनी प्रदेश": {
+        "रुकुम पूर्व": "पुथा उत्तरगंगा गाउँपालिका|भूमे गाउँपालिका|सिस्ने गाउँपालिका",
+        "रोल्पा": "रोल्पा नगरपालिका|त्रिवेणी गाउँपालिका|परिवर्तन गाउँपालिका|माडी गाउँपालिका|रुन्टीगढी गाउँपालिका|लुङग्री गाउँपालिका|गंगादेव गाउँपालिका|सुनछहरी गाउँपालिका|सुनिलस्मृति गाउँपालिका|थवाङ गाउँपालिका",
+        "प्युठान": "प्युठान नगरपालिका|स्वर्गद्वारी नगरपालिका|गौमुखी गाउँपालिका|माण्डवी गाउँपालिका|सरुमारानी गाउँपालिका|मल्लरानी गाउँपालिका|नौबहिनी गाउँपालिका|झिमरुक गाउँपालिका|ऐरावती गाउँपालिका",
+        "गुल्मी": "मुसिकोट नगरपालिका|रेसुङ्गा नगरपालिका|इस्मा गाउँपालिका|कालीगण्डकी गाउँपालिका|गुल्मीदरबार गाउँपालिका|सत्यवती गाउँपालिका|चन्द्रकोट गाउँपालिका|रुरुक्षेत्र गाउँपालिका|छत्रकोट गाउँपालिका|धुर्कोट गाउँपालिका|मदाने गाउँपालिका|मालिका गाउँपालिका",
+        "अर्घाखाँची": "सन्धिखर्क नगरपालिका|शीतगंगा नगरपालिका|भूमिकास्थान नगरपालिका|छत्रदेव गाउँपालिका|पाणिनी गाउँपालिका|मालारानी गाउँपालिका",
+        "पाल्पा": "रामपुर नगरपालिका|तानसेन नगरपालिका|निस्दी गाउँपालिका|पूर्वखोला गाउँपालिका|रम्भा गाउँपालिका|माथागढी गाउँपालिका|तिनाउ गाउँपालिका|बगनासकाली गाउँपालिका|रिब्दीकोट गाउँपालिका|रैनादेवी छहरा गाउँपालिका",
+        "नवलपरासी पश्चिम": "बर्दघाट नगरपालिका|रामग्राम नगरपालिका|सुनवल नगरपालिका|सुस्ता गाउँपालिका|पाल्हिनन्दन गाउँपालिका|प्रतापपुर गाउँपालिका|सरावल गाउँपालिका",
+        "रुपन्देही": "बुटवल उपमहानगरपालिका|देवदह नगरपालिका|लुम्बिनी सांस्कृतिक नगरपालिका|सैनामैना नगरपालिका|सिद्धार्थनगर नगरपालिका|तिलोत्तमा नगरपालिका|गैडहवा गाउँपालिका|कञ्चन गाउँपालिका|कोटहीमाई गाउँपालिका|मर्चवारी गाउँपालिका|मायादेवी गाउँपालिका|ओमसतिया गाउँपालिका|रोहिणी गाउँपालिका|सम्मरीमाई गाउँपालिका|सियारी गाउँपालिका|शुद्धोधन गाउँपालिका",
+        "कपिलवस्तु": "कपिलवस्तु नगरपालिका|बुद्धभूमि नगरपालिका|शिवराज नगरपालिका|महाराजगञ्ज नगरपालिका|कृष्णनगर नगरपालिका|बाणगंगा नगरपालिका|मायादेवी गाउँपालिका|यशोधरा गाउँपालिका|शुद्धोधन गाउँपालिका|विजयनगर गाउँपालिका",
+        "दाङ": "तुलसीपुर उपमहानगरपालिका|घोराही उपमहानगरपालिका|लमही नगरपालिका|बंगलाचुली गाउँपालिका|दंगीशरण गाउँपालिका|गढवा गाउँपालिका|राजपुर गाउँपालिका|राप्ती गाउँपालिका|शान्तिनगर गाउँपालिका|बबई गाउँपालिका",
+        "बाँके": "नेपालगञ्ज उपमहानगरपालिका|कोहलपुर नगरपालिका|नरैनापुर गाउँपालिका|राप्तीसोनारी गाउँपालिका|बैजनाथ गाउँपालिका|खजुरा गाउँपालिका|डुडुवा गाउँपालिका|जानकी गाउँपालिका",
+        "बर्दिया": "गुलरिया नगरपालिका|मधुवन नगरपालिका|राजापुर नगरपालिका|ठाकुरबाबा नगरपालिका|बाँसगढी नगरपालिका|बारबर्दिया नगरपालिका|बढैयाताल गाउँपालिका|गेरुवा गाउँपालिका"
+      },
+      "कर्णाली प्रदेश": {
+        "डोल्पा": "ठूलीभेरी नगरपालिका|त्रिपुरासुन्दरी नगरपालिका|डोल्पो बुद्ध गाउँपालिका|शे फोक्सुण्डो गाउँपालिका|जगदुल्ला गाउँपालिका|मुड्केचुला गाउँपालिका|काइके गाउँपालिका|छार्का ताङसोङ गाउँपालिका",
+        "मुगु": "छायाँनाथ रारा नगरपालिका|मुगुम कार्मारोङ गाउँपालिका|सोरु गाउँपालिका|खत्याड गाउँपालिका",
+        "हुम्ला": "सिमकोट गाउँपालिका|नाम्खा गाउँपालिका|खार्पुनाथ गाउँपालिका|सर्केगाड गाउँपालिका|चङ्खेली गाउँपालिका|अदानचुली गाउँपालिका|ताँजाकोट गाउँपालिका",
+        "जुम्ला": "चन्दननाथ नगरपालिका|कनकासुन्दरी गाउँपालिका|सिंजा गाउँपालिका|हिमा गाउँपालिका|तिला गाउँपालिका|गुठीचौर गाउँपालिका|तातोपानी गाउँपालिका|पातारासी गाउँपालिका",
+        "कालिकोट": "खाँडाचक्र नगरपालिका|रास्कोट नगरपालिका|तिलागुफा नगरपालिका|पचालझरना गाउँपालिका|सान्नी त्रिवेणी गाउँपालिका|नरहरिनाथ गाउँपालिका|शुभ कालिका गाउँपालिका|महावै गाउँपालिका|पलाँता गाउँपालिका",
+        "दैलेख": "नारायण नगरपालिका|दुल्लु नगरपालिका|चामुण्डा बिन्द्रासैनी नगरपालिका|आठबीस नगरपालिका|भगवतीमाई गाउँपालिका|गुराँस गाउँपालिका|डुङ्गेश्वर गाउँपालिका|नौमुले गाउँपालिका|महाबु गाउँपालिका|भैरवी गाउँपालिका|ठाँटीकाँध गाउँपालिका",
+        "जाजरकोट": "भेरी नगरपालिका|छेडागाड नगरपालिका|नलगाड नगरपालिका|बारेकोट गाउँपालिका|कुशे गाउँपालिका|जुनीचाँदे गाउँपालिका|शिवालय गाउँपालिका",
+        "रुकुम पश्चिम": "मुसिकोट नगरपालिका|चौरजहारी नगरपालिका|आठबिसकोट नगरपालिका|बाँफिकोट गाउँपालिका|त्रिवेणी गाउँपालिका|सानीभेरी गाउँपालिका",
+        "सल्यान": "शारदा नगरपालिका|बागचौर नगरपालिका|बनगाड कुपिण्डे नगरपालिका|कालीमाटी गाउँपालिका|त्रिवेणी गाउँपालिका|कपुरकोट गाउँपालिका|छत्रेश्वरी गाउँपालिका|सिद्ध कुमाख गाउँपालिका|कुमाख गाउँपालिका|दार्मा गाउँपालिका",
+        "सुर्खेत": "वीरेन्द्रनगर नगरपालिका|भेरीगंगा नगरपालिका|गुर्भाकोट नगरपालिका|पञ्चपुरी नगरपालिका|लेकवेशी नगरपालिका|चौकुने गाउँपालिका|बराहताल गाउँपालिका|चिङ्गाड गाउँपालिका|सिम्ता गाउँपालिका"
+      },
+      "सुदूरपश्चिम प्रदेश": {
+        "बाजुरा": "बडीमालिका नगरपालिका|त्रिवेणी नगरपालिका|बुढीगंगा नगरपालिका|बुढीनन्दा नगरपालिका|गौमुल गाउँपालिका|जगन्नाथ गाउँपालिका|स्वामीकार्तिक खापर गाउँपालिका|खप्तड छेडेदह गाउँपालिका|हिमाली गाउँपालिका",
+        "बझाङ": "जयपृथ्वी नगरपालिका|बुङ्गल नगरपालिका|तलकोट गाउँपालिका|मष्टा गाउँपालिका|खप्तडछान्ना गाउँपालिका|थलारा गाउँपालिका|बित्थडचिर गाउँपालिका|सुर्मा गाउँपालिका|छबिसपाथिभेरा गाउँपालिका|दुर्गाथली गाउँपालिका|केदारस्यूँ गाउँपालिका|सैपाल गाउँपालिका",
+        "दार्चुला": "महाकाली नगरपालिका|शैल्यशिखर नगरपालिका|मालिकार्जुन गाउँपालिका|अपिहिमाल गाउँपालिका|दुहुँ गाउँपालिका|नौगाड गाउँपालिका|मार्मा गाउँपालिका|लेकम गाउँपालिका|ब्यास गाउँपालिका",
+        "बैतडी": "दशरथचन्द नगरपालिका|पाटन नगरपालिका|मेलौली नगरपालिका|पुर्चौडी नगरपालिका|सुर्नया गाउँपालिका|सिगास गाउँपालिका|शिवनाथ गाउँपालिका|पञ्चेश्वर गाउँपालिका|दोगडाकेदार गाउँपालिका|डिलाशैनी गाउँपालिका",
+        "डडेलधुरा": "अमरगढी नगरपालिका|परशुराम नगरपालिका|आलिताल गाउँपालिका|भागेश्वर गाउँपालिका|नवदुर्गा गाउँपालिका|अजयमेरु गाउँपालिका|गन्यापधुरा गाउँपालिका",
+        "डोटी": "दिपायल सिलगढी नगरपालिका|शिखर नगरपालिका|पूर्वीचौकी गाउँपालिका|बडीकेदार गाउँपालिका|जोरायल गाउँपालिका|सायल गाउँपालिका|आदर्श गाउँपालिका|के.आई.सिंह गाउँपालिका|बोगटान फुड्सिल गाउँपालिका",
+        "अछाम": "मंगलसेन नगरपालिका|कमलबजार नगरपालिका|साँफेबगर नगरपालिका|पञ्चदेवल विनायक नगरपालिका|चौरपाटी गाउँपालिका|मेल्लेख गाउँपालिका|बान्नीगढी जयगढ गाउँपालिका|रामारोशन गाउँपालिका|ढकारी गाउँपालिका|तुर्माखाँद गाउँपालिका",
+        "कैलाली": "धनगढी उपमहानगरपालिका|टीकापुर नगरपालिका|घोडाघोडी नगरपालिका|लम्कीचुहा नगरपालिका|भजनी नगरपालिका|गोदावरी नगरपालिका|गौरीगंगा नगरपालिका|जानकी गाउँपालिका|बर्दगोरिया गाउँपालिका|मोहन्याल गाउँपालिका|कैलारी गाउँपालिका|जोशीपुर गाउँपालिका|चुरे गाउँपालिका",
+        "कञ्चनपुर": "भीमदत्त नगरपालिका|पुनर्वास नगरपालिका|वेदकोट नगरपालिका|दोधारा चाँदनी नगरपालिका|शुक्लाफाँटा नगरपालिका|बेलौरी नगरपालिका|कृष्णपुर नगरपालिका|बेलडाँडी गाउँपालिका|लालझाडी गाउँपालिका"
+      }
+    };
+
+    function getProvinces() { return Object.keys(NEPAL_DATA); }
+    function getDistricts(prov) { return (prov && NEPAL_DATA[prov]) ? Object.keys(NEPAL_DATA[prov]) : []; }
+    function getLocals(prov, dist) {
+      if (!prov || !dist || !NEPAL_DATA[prov] || !NEPAL_DATA[prov][dist]) return [];
+      return NEPAL_DATA[prov][dist].split('|');
+    }
+
+    // =========================================================================
+    // 3. BIKRAM SAMBAT (BS) NEPALI DATE PICKER (2070–2090 BS)
+    // =========================================================================
+    const BS_MONTHS = ["बैशाख","जेठ","असार","साउन","भदौ","असोज","कार्तिक","मंसिर","पुष","माघ","फागुन","चैत"];
+    const BS_WEEKS = ["आइत","सोम","मंगल","बुध","बिहि","शुक्र","शनि"];
+    const BS_CAL = {
+      2070:[31,31,31,32,31,31,29,30,30,29,30,30], 2071:[31,31,32,31,31,31,30,29,30,29,30,30],
+      2072:[31,32,31,32,31,30,30,29,30,29,30,30], 2073:[31,32,31,32,31,30,30,30,29,29,30,31],
+      2074:[31,31,31,32,31,31,30,29,30,29,30,30], 2075:[31,31,32,31,31,31,30,29,30,29,30,30],
+      2076:[31,32,31,32,31,30,30,30,29,29,30,30], 2077:[31,32,31,32,31,30,30,30,29,30,29,31],
+      2078:[31,31,31,32,31,31,30,29,30,29,30,30], 2079:[31,31,32,31,31,31,30,29,30,29,30,30],
+      2080:[31,32,31,32,31,30,30,30,29,29,30,30], 2081:[31,31,32,32,31,30,30,30,29,30,30,30],
+      2082:[30,32,31,32,31,30,30,30,29,30,30,30], 2083:[31,31,32,31,31,30,30,30,29,30,30,30],
+      2084:[31,31,32,31,31,30,30,30,29,30,30,30], 2085:[31,32,31,32,30,31,30,30,29,30,30,30],
+      2086:[30,32,31,32,31,30,30,30,29,30,30,30], 2087:[31,31,32,31,31,31,30,30,29,30,30,30],
+      2088:[30,31,32,32,30,31,30,30,29,30,30,30], 2089:[30,32,31,32,31,30,30,30,29,30,30,30],
+      2090:[30,32,31,32,31,30,30,30,29,30,30,30]
+    };
+    // Reference: 2070-01-01 BS = 2013-04-14 AD (Sunday = 0)
+    const BS_REF_AD = new Date(2013, 3, 14);
+    function adToBS(adDate) {
+      let diff = Math.floor((new Date(adDate.getFullYear(), adDate.getMonth(), adDate.getDate()) - BS_REF_AD) / 86400000);
+      if (diff < 0) return { y: 2070, m: 1, d: 1 };
+      for (let y = 2070; y <= 2090; y++) {
+        for (let m = 0; m < 12; m++) {
+          const days = BS_CAL[y][m];
+          if (diff < days) return { y, m: m + 1, d: diff + 1 };
+          diff -= days;
+        }
+      }
+      return { y: 2090, m: 12, d: 30 };
+    }
+    function bsFirstWeekday(y, m) {
+      let total = 0;
+      for (let yr = 2070; yr < y; yr++) total += BS_CAL[yr].reduce((a,b)=>a+b, 0);
+      for (let mo = 0; mo < m - 1; mo++) total += BS_CAL[y][mo];
+      return total % 7;
+    }
+    function pad2(n) { return String(n).padStart(2, '0'); }
+
+    let bsTargetId = null;
+    function initBSPicker() {
+      const ySel = document.getElementById('bsYearSel');
+      const mSel = document.getElementById('bsMonthSel');
+      const wkRow = document.getElementById('bsWeekRow');
+      ySel.innerHTML = Object.keys(BS_CAL).map(y => `<option value="${y}">${y}</option>`).join('');
+      mSel.innerHTML = BS_MONTHS.map((m,i) => `<option value="${i+1}">${m}</option>`).join('');
+      wkRow.innerHTML = BS_WEEKS.map(w => `<div class="bs-wk">${w}</div>`).join('');
+    }
+    function openBSPicker(inputId) {
+      bsTargetId = inputId;
+      const inp = document.getElementById(inputId);
+      const val = (inp && inp.value || '').trim();
+      const todayBS = adToBS(new Date());
+      let y = todayBS.y, m = todayBS.m;
+      const parts = val.split('-');
+      if (parts.length === 3 && parts[0].length === 4 && parts[1].length === 2 && parts[2].length === 2 &&
+          isAllDigits(parts[0]) && isAllDigits(parts[1]) && isAllDigits(parts[2])) {
+        const py = parseInt(parts[0], 10);
+        const pm = parseInt(parts[1], 10);
+        if (BS_CAL[py] && pm >= 1 && pm <= 12) { y = py; m = pm; }
+      }
+      document.getElementById('bsYearSel').value = y;
+      document.getElementById('bsMonthSel').value = m;
+      renderBSGrid();
+
+      const pop = document.getElementById('bsPopup');
+      const bd = document.getElementById('bsBackdrop');
+      bd.style.display = 'block';
+      pop.style.display = 'block';
+      if (window.innerWidth >= 768 && inp) {
+        const r = inp.getBoundingClientRect();
+        let left = Math.min(r.left, window.innerWidth - 305);
+        let top = r.bottom + 6;
+        if (top + 280 > window.innerHeight) top = Math.max(10, r.top - 285);
+        pop.style.left = Math.max(10, left) + 'px';
+        pop.style.top = top + 'px';
+      }
+    }
+    function closeBSPicker() {
+      document.getElementById('bsPopup').style.display = 'none';
+      document.getElementById('bsBackdrop').style.display = 'none';
+    }
+    function bsStepMonth(delta) {
+      let y = +document.getElementById('bsYearSel').value;
+      let m = +document.getElementById('bsMonthSel').value + delta;
+      if (m < 1) { m = 12; y--; }
+      if (m > 12) { m = 1; y++; }
+      if (!BS_CAL[y]) return;
+      document.getElementById('bsYearSel').value = y;
+      document.getElementById('bsMonthSel').value = m;
+      renderBSGrid();
+    }
+    function renderBSGrid() {
+      const y = +document.getElementById('bsYearSel').value;
+      const m = +document.getElementById('bsMonthSel').value;
+      const days = BS_CAL[y][m - 1];
+      const startW = bsFirstWeekday(y, m);
+      const today = adToBS(new Date());
+      const curVal = bsTargetId ? (document.getElementById(bsTargetId).value || '').trim() : '';
+      let html = '';
+      for (let i = 0; i < startW; i++) html += '<div></div>';
+      for (let d = 1; d <= days; d++) {
+        const ds = `${y}-${pad2(m)}-${pad2(d)}`;
+        const cls = ['bs-day'];
+        if (ds === curVal) cls.push('selected');
+        if (y === today.y && m === today.m && d === today.d) cls.push('today');
+        html += `<button type="button" class="${cls.join(' ')}" onclick="bsPick('${ds}')">${d}</button>`;
+      }
+      document.getElementById('bsDaysGrid').innerHTML = html;
+    }
+    function bsPick(ds) {
+      if (bsTargetId) {
+        const el = document.getElementById(bsTargetId);
+        el.value = ds;
+        el.dispatchEvent(new Event('change'));
+      }
+      closeBSPicker();
+    }
+    function bsSelectToday() {
+      const t = adToBS(new Date());
+      bsPick(`${t.y}-${pad2(t.m)}-${pad2(t.d)}`);
+    }
+    function bsClearDate() { bsPick(''); }
+
+    // =========================================================================
+    // 4. BILINGUAL I18N & 20-COLUMN SCHEMA
+    // =========================================================================
+    const I18N = {
+      ne: {
+        appTitle: "भूमि समस्या समाधान आयोग — जिल्ला समिति",
+        appSub: "त्रि-स्तरीय फाइल ट्र्याकिङ तथा व्यवस्थापन प्रणाली",
+        tierPublic: "सर्वसाधारण पोर्टल", tierOffice: "कार्यालय पोर्टल", tierAdmin: "जिल्ला समिति प्रशासन",
+        pubTitle: "आफ्नो निवेदनको अवस्था जाँच गर्नुहोस्",
+        pubDesc: "निवेदन नं, नागरिकता नं वा मोबाइल नं प्रविष्ट गरी आफ्नो फाइलको हालको अवस्था हेर्नुहोस्।",
+        pubPh: "निवेदन नं / ना.प्र.नं. / मोबाइल नं...", searchBtn: "🔍 खोज्नुहोस्", clearBtn: "खाली",
+        offLoginTitle: "कार्यालय पोर्टल लगइन", offLoginSub: "वडा, स्थानीय तह वा जिल्ला कार्यालयको प्रमाणित युजरनेम र पासवर्ड प्रयोग गर्नुहोस्।",
+        admLoginTitle: "जिल्ला समिति प्रशासन लगइन", admLoginSub: "युजरनेम, पासवर्ड र २-चरणीय सुरक्षा PIN प्रविष्ट गर्नुहोस्।",
+        username: "युजरनेम", password: "पासवर्ड", secPin: "सुरक्षा PIN (४–६ अंक)", loginBtn: "लगइन गर्नुहोस्",
+        chgPass: "🔑 पासवर्ड परिवर्तन", exportCsv: "📥 CSV निर्यात", printReport: "🖨️ सारांश रिपोर्ट", logout: "लगआउट",
+        filters: "फिल्टर विकल्पहरू", keyword: "खोजी (नाम/निवेदन/ना.प्र.नं.)",
+        province: "प्रदेश", district: "जिल्ला", localLevel: "स्थानीय तह", ward: "वडा नं",
+        stage: "चरण (अवस्था)", dateFrom: "प्राप्त मिति (देखि BS)", dateTo: "प्राप्त मिति (सम्म BS)",
+        resetFilters: "फिल्टर रिसेट", footerText: "© भूमि समस्या समाधान आयोग — जिल्ला समिति | त्रि-स्तरीय फाइल ट्र्याकिङ प्रणाली"
+      },
+      en: {
+        appTitle: "Land Issue Resolving Committee — District Committee",
+        appSub: "Three-Tiered File Tracking & Management System",
+        tierPublic: "Public Portal", tierOffice: "Office Portal", tierAdmin: "District Committee Admin",
+        pubTitle: "Track Your Application Status",
+        pubDesc: "Enter your Application No., Citizenship No., or Mobile No. to view live file progress.",
+        pubPh: "Application No. / Citizenship No. / Mobile No...", searchBtn: "🔍 Search", clearBtn: "Clear",
+        offLoginTitle: "Office Portal Login", offLoginSub: "Use your Ward, Municipality, or District Office credentials.",
+        admLoginTitle: "District Committee Admin Login", admLoginSub: "Enter username, password, and 2-Step Security PIN.",
+        username: "Username", password: "Password", secPin: "Security PIN (4-6 digits)", loginBtn: "Sign In",
+        chgPass: "🔑 Change Password", exportCsv: "📥 Export CSV", printReport: "🖨️ Summary Report", logout: "Logout",
+        filters: "Filter Options", keyword: "Search (Name/App No./Citizenship)",
+        province: "Province", district: "District", localLevel: "Local Level", ward: "Ward No.",
+        stage: "Workflow Stage", dateFrom: "Received From (BS)", dateTo: "Received To (BS)",
+        resetFilters: "Reset Filters", footerText: "© Land Issue Resolving Committee — District Committee | File Tracking System"
+      }
+    };
+
+    const BASIC_FIELDS = [
+      { key: 'appNo', ne: 'निवेदन नं', en: 'Application No.', req: true, type: 'text' },
+      { key: 'name', ne: 'निवेदकको नाम', en: 'Applicant Name', req: true, type: 'text' },
+      { key: 'citizenshipNo', ne: 'निवेदक ना.प्र.नं.', en: 'Citizenship No.', req: false, type: 'text' },
+      { key: 'contact', ne: 'सम्पर्क नं', en: 'Contact No.', req: false, type: 'text' },
+      { key: 'spouseName', ne: 'निवेदकको पति/पत्नीको नाम', en: 'Spouse Name', req: false, type: 'text' },
+      { key: 'province', ne: 'प्रदेश', en: 'Province', req: true, type: 'select' },
+      { key: 'district', ne: 'जिल्ला', en: 'District', req: true, type: 'select' },
+      { key: 'localLevel', ne: 'स्थानीय तह', en: 'Local Level', req: true, type: 'select' },
+      { key: 'ward', ne: 'वडा नं', en: 'Ward No.', req: true, type: 'select' }
+    ];
+
+    const DATE_FIELDS = [
+      { key: 'receivedDate', ne: 'जिल्ला समितिमा प्राप्त मिति', en: 'Received Date' },
+      { key: 'decisionDate', ne: 'जिल्ला समितिको निर्णय मिति', en: 'Committee Decision Date' },
+      { key: 'surveySentDate', ne: 'नाप नक्साका लागि पठाएको मिति', en: 'Sent for Survey Date' },
+      { key: 'surveyDoneDate', ne: 'नाप नक्सा भई आएको मिति', en: 'Survey Completed Date' },
+      { key: 'revenueNoticeDate', ne: 'राजश्वको सूचना प्रकाशन मिति', en: 'Revenue Notice Date' },
+      { key: 'landRegDate', ne: 'जग्गा दर्ता निर्णय मिति', en: 'Land Registration Decision Date' },
+      { key: 'revenuePaidDate', ne: 'राजश्व दस्तुर बुझाएको मिति', en: 'Revenue Fee Paid Date' },
+      { key: 'shrestaDate', ne: 'पुर्जा श्रेस्ता तयार मिति', en: 'Shresta Prepared Date' },
+      { key: 'distributedDate', ne: 'वितरण गरिएको मिति', en: 'Distributed Date' }
+    ];
+
+    const STAGES = [
+      { id: 'pending', ne: 'प्रारम्भिक / दर्ता बाँकी', en: 'Pending Entry', cls: 'b-gray' },
+      { id: 'received', ne: 'फाइल प्राप्त / निर्णय', en: 'Received / Decision', cls: 'b-blue' },
+      { id: 'survey', ne: 'नाप नक्सा प्रक्रिया', en: 'Survey / Mapping', cls: 'b-indigo' },
+      { id: 'revenue', ne: 'राजश्व सूचना / दर्ता निर्णय', en: 'Revenue / Registration', cls: 'b-amber' },
+      { id: 'shresta', ne: 'दस्तुर भुक्तानी / श्रेस्ता तयार', en: 'Fee Paid / Shresta Ready', cls: 'b-purple' },
+      { id: 'distributed', ne: 'पुर्जा वितरण सम्पन्न', en: 'Distributed', cls: 'b-green' }
+    ];
+
+    function computeStage(r) {
+      if (r.distributedDate) return STAGES[5];
+      if (r.shrestaDate || r.revenuePaidDate) return STAGES[4];
+      if (r.landRegDate || r.revenueNoticeDate) return STAGES[3];
+      if (r.surveyDoneDate || r.surveySentDate) return STAGES[2];
+      if (r.decisionDate || r.receivedDate) return STAGES[1];
+      return STAGES[0];
+    }
+    function computeProgress(r) {
+      let done = 0;
+      DATE_FIELDS.forEach(f => { if (r[f.key]) done++; });
+      return Math.round((done / DATE_FIELDS.length) * 100);
+    }
+
+    // =========================================================================
+    // 5. STATE, ZERO DUMMY DATA & OPTIONAL DYNAMIC FIREBASE SYNC
+    // =========================================================================
+    let currentLang = 'ne';
+    let currentTier = 'public';
+    let records = [];
+    let officeUsers = [];
+    let adminUsers = [];
+    let auditLogs = [];
+    let officeSession = null;
+    let adminSession = null;
+    let selectedIds = new Set();
+    let viewModes = { off: window.innerWidth < 768 ? 'card' : 'table', adm: window.innerWidth < 768 ? 'card' : 'table' };
+    let loginAttempts = { office: { count: 0, lockUntil: 0 }, admin: { count: 0, lockUntil: 0 } };
+    let confirmCallback = null;
+
+    // Optional Dynamic Firebase Cloud Sync (NEVER blocks UI)
+    const cloud = {
+      ready: false, db: null, auth: null, appId: (typeof __app_id !== 'undefined' ? __app_id : 'land-committee-tracker-nepal'),
+      async connect(cfg) {
+        if (!cfg || !cfg.apiKey || !cfg.projectId) return false;
+        try {
+          const [fbAppMod, fbAuthMod, fbDbMod] = await Promise.all([
+            import('https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js'),
+            import('https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js'),
+            import('https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js')
+          ]);
+          const existing = fbAppMod.getApps().find(a => a.name === 'lirc');
+          if (existing) await fbAppMod.deleteApp(existing);
+          const app = fbAppMod.initializeApp(cfg, 'lirc');
+          this.auth = fbAuthMod.getAuth(app);
+          this.db = fbDbMod.getFirestore(app);
+          this._doc = fbDbMod.doc; this._getDoc = fbDbMod.getDoc; this._setDoc = fbDbMod.setDoc;
+          if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+            await fbAuthMod.signInWithCustomToken(this.auth, __initial_auth_token);
+          } else {
+            await fbAuthMod.signInAnonymously(this.auth);
+          }
+          this.ready = true;
+          updateSyncUI(true);
+          return true;
+        } catch (e) {
+          this.ready = false;
+          updateSyncUI(false);
+          return false;
+        }
+      },
+      async load(key) {
+        if (!this.ready || !this.db || !this.auth || !this.auth.currentUser) return null;
+        try {
+          const ref = this._doc(this.db, 'artifacts', this.appId, 'public', 'data', 'land_tracker_state', key);
+          const snap = await this._getDoc(ref);
+          if (snap.exists() && snap.data().payload) return JSON.parse(snap.data().payload);
+        } catch (_) {}
+        return null;
+      },
+      async save(key, data) {
+        if (!this.ready || !this.db || !this.auth || !this.auth.currentUser) return;
+        try {
+          const ref = this._doc(this.db, 'artifacts', this.appId, 'public', 'data', 'land_tracker_state', key);
+          await this._setDoc(ref, { payload: JSON.stringify(data), updatedAt: new Date().toISOString() });
+        } catch (_) {}
+      },
+      disconnect() { this.ready = false; updateSyncUI(false); }
+    };
+
+    function updateSyncUI(isCloud) {
+      document.getElementById('syncDot').className = 'status-dot' + (isCloud ? ' cloud' : '');
+      document.getElementById('syncText').textContent = isCloud ? '☁️ Cloud Synced' : '💾 Local Mode';
+      document.getElementById('footerSync').textContent = isCloud ? 'सिङ्क अवस्था: ☁️ Cloud Synced' : 'सिङ्क अवस्था: 💾 Local Mode';
+    }
+
+    function persistAll() {
+      safeStorage.set('lirc_records', JSON.stringify(records));
+      safeStorage.set('lirc_officeUsers', JSON.stringify(officeUsers));
+      safeStorage.set('lirc_adminUsers', JSON.stringify(adminUsers));
+      safeStorage.set('lirc_auditLogs', JSON.stringify(auditLogs));
+      if (cloud.ready) {
+        cloud.save('records', records);
+        cloud.save('officeUsers', officeUsers);
+        cloud.save('adminUsers', adminUsers);
+        cloud.save('auditLogs', auditLogs);
+      }
+    }
+
+    function addAudit(actor, action, detail) {
+      auditLogs.unshift({
+        id: 'aud_' + Date.now() + '_' + Math.random().toString(36).slice(2,6),
+        time: new Date().toLocaleString(),
+        actor, action, detail
+      });
+      if (auditLogs.length > 300) auditLogs.length = 300;
+      document.getElementById('auditBadge').textContent = auditLogs.length;
+      persistAll();
+    }
+
+    function bootstrapState() {
+      try { records = JSON.parse(safeStorage.get('lirc_records') || '[]'); } catch (_) { records = []; }
+      try { officeUsers = JSON.parse(safeStorage.get('lirc_officeUsers') || '[]'); } catch (_) { officeUsers = []; }
+      try { adminUsers = JSON.parse(safeStorage.get('lirc_adminUsers') || '[]'); } catch (_) { adminUsers = []; }
+      try { auditLogs = JSON.parse(safeStorage.get('lirc_auditLogs') || '[]'); } catch (_) { auditLogs = []; }
+
+      if (!Array.isArray(records)) records = [];
+      if (!Array.isArray(officeUsers)) officeUsers = [];
+      if (!Array.isArray(auditLogs)) auditLogs = [];
+      if (!Array.isArray(adminUsers) || adminUsers.length === 0) {
+        adminUsers = [{
+          id: 'adm_bootstrap',
+          name: 'जिल्ला समिति सुपर एडमिन',
+          username: 'admin',
+          passwordHash: hashSecret('Admin@2083'),
+          pinHash: hashSecret('2083'),
+          role: 'superadmin',
+          status: 'active',
+          isDefault: true
+        }];
+      }
+      document.getElementById('auditBadge').textContent = auditLogs.length;
+    }
+
+    async function tryAutoCloud() {
+      let cfg = null;
+      if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+        try { cfg = JSON.parse(__firebase_config); } catch (_) {}
+      } else if (CUSTOM_FIREBASE_CONFIG && CUSTOM_FIREBASE_CONFIG.apiKey) {
+        cfg = CUSTOM_FIREBASE_CONFIG;
+      }
+      if (!cfg) return;
+      const ok = await cloud.connect(cfg);
+      if (ok) {
+        const [r, o, a, l] = await Promise.all([
+          cloud.load('records'), cloud.load('officeUsers'), cloud.load('adminUsers'), cloud.load('auditLogs')
+        ]);
+        if (Array.isArray(r)) records = r;
+        if (Array.isArray(o)) officeUsers = o;
+        if (Array.isArray(a) && a.length) adminUsers = a;
+        if (Array.isArray(l)) auditLogs = l;
+        document.getElementById('auditBadge').textContent = auditLogs.length;
+        if (officeSession) renderOfficeView();
+        if (adminSession) { renderAdminView(); renderUsersLists(); }
+      }
+    }
+
+    // =========================================================================
+    // 6. UI HELPERS (TOAST, MODALS, I18N, TIER SWITCH)
+    // =========================================================================
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 3200);
+    }
+    function openModal(id) { document.getElementById(id).classList.add('open'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+    function askConfirm(msg, onOk) {
+      document.getElementById('confirmMsg').textContent = msg;
+      confirmCallback = onOk;
+      openModal('confirmModal');
+    }
+    function esc(s) {
+      return String(s == null ? '' : s)
+        .split('&').join('&amp;')
+        .split('<').join('&lt;')
+        .split('>').join('&gt;')
+        .split('"').join('&quot;')
+        .split("'").join('&#39;');
+    }
+    function maskPhone(p) {
+      const s = String(p || '').trim();
+      if (s.length < 5) return s || '—';
+      return s.slice(0, 2) + '******' + s.slice(-2);
+    }
+
+    function setLang(lang) {
+      currentLang = lang;
+      document.getElementById('langNe').classList.toggle('active', lang === 'ne');
+      document.getElementById('langEn').classList.toggle('active', lang === 'en');
+      const dict = I18N[lang];
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const k = el.getAttribute('data-i18n');
+        if (dict[k]) el.textContent = dict[k];
+      });
+      document.querySelectorAll('[data-i18n-ph]').forEach(el => {
+        const k = el.getAttribute('data-i18n-ph');
+        if (dict[k]) el.placeholder = dict[k];
+      });
+      populateStageFilters();
+      if (officeSession) renderOfficeView();
+      if (adminSession) renderAdminView();
+    }
+
+    function switchTier(tier) {
+      currentTier = tier;
+      ['public','office','admin'].forEach(t => {
+        document.getElementById('sec' + t[0].toUpperCase() + t.slice(1)).classList.toggle('hidden', t !== tier);
+        document.getElementById('tab' + t[0].toUpperCase() + t.slice(1)).classList.toggle('active', t === tier);
+      });
+      if (tier === 'office' && officeSession) renderOfficeView();
+      if (tier === 'admin' && adminSession) renderAdminView();
+    }
+
+    // =========================================================================
+    // 7. CASCADING DROPDOWNS (FILTERS, FORMS, USER MANAGEMENT)
+    // =========================================================================
+    function fillSelect(el, items, placeholder, selectedVal) {
+      let html = `<option value="">${esc(placeholder)}</option>`;
+      items.forEach(v => {
+        const sel = (v === selectedVal) ? ' selected' : '';
+        html += `<option value="${esc(v)}"${sel}>${esc(v)}</option>`;
+      });
+      el.innerHTML = html;
+    }
+    function wardList() {
+      const a = []; for (let i = 1; i <= 32; i++) a.push(String(i)); return a;
+    }
+    function populateStageFilters() {
+      ['offFStage','admFStage'].forEach(id => {
+        const el = document.getElementById(id);
+        const cur = el.value;
+        el.innerHTML = `<option value="">${currentLang === 'ne' ? 'सबै चरण' : 'All Stages'}</option>` +
+          STAGES.map(s => `<option value="${s.id}" ${cur===s.id?'selected':''}>${s[currentLang]}</option>`).join('');
+      });
+    }
+    function initFilterDropdowns(prefix) {
+      const pEl = document.getElementById(prefix + 'FProv');
+      const dEl = document.getElementById(prefix + 'FDist');
+      const lEl = document.getElementById(prefix + 'FLocal');
+      const wEl = document.getElementById(prefix + 'FWard');
+      fillSelect(pEl, getProvinces(), 'सबै प्रदेश', '');
+      fillSelect(dEl, [], 'सबै जिल्ला', ''); dEl.disabled = true;
+      fillSelect(lEl, [], 'सबै स्थानीय तह', ''); lEl.disabled = true;
+      fillSelect(wEl, [], 'सबै वडा', ''); wEl.disabled = true;
+    }
+    function onFilterProvChange(prefix) {
+      const prov = document.getElementById(prefix + 'FProv').value;
+      const dEl = document.getElementById(prefix + 'FDist');
+      const lEl = document.getElementById(prefix + 'FLocal');
+      const wEl = document.getElementById(prefix + 'FWard');
+      const dists = getDistricts(prov);
+      fillSelect(dEl, dists, 'सबै जिल्ला', ''); dEl.disabled = !prov;
+      fillSelect(lEl, [], 'सबै स्थानीय तह', ''); lEl.disabled = true;
+      fillSelect(wEl, [], 'सबै वडा', ''); wEl.disabled = true;
+      prefix === 'off' ? renderOfficeView() : renderAdminView();
+    }
+    function onFilterDistChange(prefix) {
+      const prov = document.getElementById(prefix + 'FProv').value;
+      const dist = document.getElementById(prefix + 'FDist').value;
+      const lEl = document.getElementById(prefix + 'FLocal');
+      const wEl = document.getElementById(prefix + 'FWard');
+      const locs = getLocals(prov, dist);
+      fillSelect(lEl, locs, 'सबै स्थानीय तह', ''); lEl.disabled = !dist;
+      fillSelect(wEl, [], 'सबै वडा', ''); wEl.disabled = true;
+      prefix === 'off' ? renderOfficeView() : renderAdminView();
+    }
+    function onFilterLocalChange(prefix) {
+      const loc = document.getElementById(prefix + 'FLocal').value;
+      const wEl = document.getElementById(prefix + 'FWard');
+      fillSelect(wEl, loc ? wardList() : [], 'सबै वडा', ''); wEl.disabled = !loc;
+      prefix === 'off' ? renderOfficeView() : renderAdminView();
+    }
+
+    // =========================================================================
+    // 8. TIER 1: PUBLIC SELF-TRACKER
+    // =========================================================================
+    function handlePublicSearch(e) {
+      e.preventDefault();
+      const q = document.getElementById('pubQuery').value.trim().toLowerCase();
+      if (!q) return;
+      const matches = records.filter(r =>
+        (r.appNo || '').toLowerCase() === q ||
+        (r.citizenshipNo || '').toLowerCase() === q ||
+        (r.contact || '').toLowerCase() === q
+      );
+      const box = document.getElementById('pubResults');
+      if (matches.length === 0) {
+        box.innerHTML = `<div class="card text-center" style="max-width:680px;margin:0 auto;padding:28px;">
+          <div style="font-size:32px;">📭</div>
+          <h3 class="text-base font-bold mt-2">कुनै फाइल फेला परेन</h3>
+          <p class="text-xs text-muted">कृपया सही निवेदन नं, नागरिकता नं वा सम्पर्क नं प्रविष्ट गरी पुन: प्रयास गर्नुहोस्।</p>
+        </div>`;
+        return;
+      }
+      box.innerHTML = matches.map(r => {
+        const st = computeStage(r);
+        const pct = computeProgress(r);
+        return `<div class="card mb-3" style="max-width:780px;margin:0 auto 14px;">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div>
+              <span class="badge b-blue">निवेदन नं: ${esc(r.appNo)}</span>
+              <h3 class="text-lg font-bold text-navy" style="margin:4px 0 0;">${esc(r.name)}</h3>
+              <p class="text-xs text-muted" style="margin:2px 0 0;">${esc(r.province)} › ${esc(r.district)} › ${esc(r.localLevel)} - वडा ${esc(r.ward)} | सम्पर्क: ${esc(maskPhone(r.contact))}</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="badge ${st.cls}">${st[currentLang]}</span>
+              <button type="button" class="btn btn-sm btn-primary" onclick="openDetailModal('${r.id}', true)">🖨️ विस्तृत / प्रिन्ट</button>
+            </div>
+          </div>
+          <div class="flex items-center justify-between text-xs font-semibold mb-1">
+            <span>कार्यप्रगति</span><span>${pct}%</span>
+          </div>
+          <div class="progress-bar mb-4"><div class="progress-fill" style="width:${pct}%"></div></div>
+          ${renderTimelineHTML(r)}
+        </div>`;
+      }).join('');
+    }
+    function clearPublicSearch() {
+      document.getElementById('pubQuery').value = '';
+      document.getElementById('pubResults').innerHTML = '';
+    }
+    function renderTimelineHTML(r) {
+      const fr = r.fieldRemarks || {};
+      return `<div class="timeline">` + DATE_FIELDS.map((f, idx) => {
+        const val = r[f.key];
+        const rmk = fr[f.key];
+        return `<div class="tl-item ${val ? 'done' : ''}">
+          <span class="tl-dot"></span>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <strong class="text-xs">${idx + 1}. ${f[currentLang]}</strong>
+            <span class="badge ${val ? 'b-green' : 'b-gray'}">${val ? '📅 ' + esc(val) : 'बाँकी'}</span>
+          </div>
+          ${rmk ? `<div class="text-xs text-muted mt-1">💬 ${esc(rmk)}</div>` : ''}
+        </div>`;
+      }).join('') + `</div>`;
+    }
+
+    // =========================================================================
+    // 9. TIER 2 & 3 AUTHENTICATION (LOCKOUT, 2-STEP PIN, CHANGE PASSWORD)
+    // =========================================================================
+    function checkLockout(type, errEl) {
+      const now = Date.now();
+      if (loginAttempts[type].lockUntil > now) {
+        const sec = Math.ceil((loginAttempts[type].lockUntil - now) / 1000);
+        errEl.textContent = `धेरै पटक गलत प्रयास भयो। कृपया ${sec} सेकेन्ड पछि प्रयास गर्नुहोस्।`;
+        errEl.classList.remove('hidden');
+        return true;
+      }
+      return false;
+    }
+    function recordFail(type, errEl, msg) {
+      loginAttempts[type].count++;
+      if (loginAttempts[type].count >= 5) {
+        loginAttempts[type].lockUntil = Date.now() + 30000;
+        loginAttempts[type].count = 0;
+        errEl.textContent = '५ पटक गलत प्रयास भएकोले ३० सेकेन्डका लागि लक गरियो।';
+      } else {
+        errEl.textContent = msg;
+      }
+      errEl.classList.remove('hidden');
+    }
+
+    function handleOfficeLogin(e) {
+      e.preventDefault();
+      const errEl = document.getElementById('offLoginErr');
+      errEl.classList.add('hidden');
+      if (checkLockout('office', errEl)) return;
+      const u = document.getElementById('offUser').value.trim();
+      const p = document.getElementById('offPass').value;
+      const found = officeUsers.find(x => x.username === u && x.passwordHash === hashSecret(p));
+      if (!found) return recordFail('office', errEl, 'युजरनेम वा पासवर्ड मिलेन।');
+      if (found.status !== 'active') return recordFail('office', errEl, 'यो खाता निलम्बित छ। जिल्ला समितिमा सम्पर्क गर्नुहोस्।');
+      loginAttempts.office.count = 0;
+      officeSession = found;
+      document.getElementById('offUser').value = '';
+      document.getElementById('offPass').value = '';
+      document.getElementById('officeLoginBox').classList.add('hidden');
+      document.getElementById('officeDash').classList.remove('hidden');
+      document.getElementById('offSessionName').textContent = found.name;
+      document.getElementById('offSessionScope').textContent =
+        found.scope === 'ward' ? `${found.localLevel} - वडा ${found.ward}` :
+        found.scope === 'local' ? `${found.localLevel} (${found.district})` : `${found.district} जिल्ला`;
+      applyOfficeFilterScope();
+      renderOfficeView();
+      showToast('कार्यालय पोर्टलमा स्वागत छ!');
+    }
+    function logoutOffice() {
+      officeSession = null;
+      document.getElementById('officeDash').classList.add('hidden');
+      document.getElementById('officeLoginBox').classList.remove('hidden');
+      showToast('लगआउट भयो।');
+    }
+
+    function handleAdminLogin(e) {
+      e.preventDefault();
+      const errEl = document.getElementById('admLoginErr');
+      errEl.classList.add('hidden');
+      if (checkLockout('admin', errEl)) return;
+      const u = document.getElementById('admUser').value.trim();
+      const p = document.getElementById('admPass').value;
+      const pin = document.getElementById('admPin').value.trim();
+      const found = adminUsers.find(x => x.username === u && x.passwordHash === hashSecret(p) && x.pinHash === hashSecret(pin));
+      if (!found) return recordFail('admin', errEl, 'युजरनेम, पासवर्ड वा सुरक्षा PIN मिलेन।');
+      if (found.status !== 'active') return recordFail('admin', errEl, 'यो एडमिन खाता निलम्बित छ।');
+      loginAttempts.admin.count = 0;
+      adminSession = found;
+      document.getElementById('admUser').value = '';
+      document.getElementById('admPass').value = '';
+      document.getElementById('admPin').value = '';
+      document.getElementById('adminLoginBox').classList.add('hidden');
+      document.getElementById('adminDash').classList.remove('hidden');
+      document.getElementById('admSessionName').textContent = found.name;
+      document.getElementById('admSessionRole').textContent = found.role === 'superadmin' ? 'Super Admin' : 'Operator';
+      document.getElementById('defaultCredBanner').classList.toggle('hidden', !found.isDefault);
+      addAudit(found.username, 'LOGIN', 'जिल्ला समिति प्रशासन पोर्टलमा लगइन');
+      renderAdminView();
+      renderUsersLists();
+      showToast('जिल्ला समिति प्रशासन पोर्टलमा स्वागत छ!');
+    }
+    function logoutAdmin() {
+      if (adminSession) addAudit(adminSession.username, 'LOGOUT', 'प्रशासन पोर्टलबाट लगआउट');
+      adminSession = null;
+      document.getElementById('adminDash').classList.add('hidden');
+      document.getElementById('adminLoginBox').classList.remove('hidden');
+      showToast('लगआउट भयो।');
+    }
+
+    function openChangePassModal(target) {
+      document.getElementById('cpTarget').value = target;
+      document.getElementById('cpOld').value = '';
+      document.getElementById('cpNew').value = '';
+      document.getElementById('cpPin').value = '';
+      document.getElementById('cpPinWrap').classList.toggle('hidden', target !== 'admin');
+      updateStrengthMeter('', 'cpStrengthFill', 'cpStrengthTxt');
+      openModal('changePassModal');
+    }
+    function saveChangedPassword(e) {
+      e.preventDefault();
+      const target = document.getElementById('cpTarget').value;
+      const oldP = document.getElementById('cpOld').value;
+      const newP = document.getElementById('cpNew').value;
+      const newPin = document.getElementById('cpPin').value.trim();
+      const userObj = target === 'admin' ? adminSession : officeSession;
+      if (!userObj) return;
+      if (userObj.passwordHash !== hashSecret(oldP)) { showToast('❌ हालको पासवर्ड मिलेन।'); return; }
+      if (newP.length < 6) { showToast('❌ नयाँ पासवर्ड कम्तीमा ६ अक्षरको हुनुपर्छ।'); return; }
+      userObj.passwordHash = hashSecret(newP);
+      if (target === 'admin') {
+        if (newPin) {
+          if (!isValidPin(newPin)) { showToast('❌ PIN ४ देखि ६ अंकको हुनुपर्छ।'); return; }
+          userObj.pinHash = hashSecret(newPin);
+        }
+        userObj.isDefault = false;
+        document.getElementById('defaultCredBanner').classList.add('hidden');
+        addAudit(userObj.username, 'PASS_CHANGE', 'पासवर्ड/PIN परिवर्तन गरियो');
+      }
+      persistAll();
+      closeModal('changePassModal');
+      showToast('✅ पासवर्ड सफलतापूर्वक परिवर्तन भयो।');
+    }
+
+    // =========================================================================
+    // 10. FILTERING, KPIs, CARD/TABLE RENDERING (OFFICE & ADMIN)
+    // =========================================================================
+    function applyOfficeFilterScope() {
+      initFilterDropdowns('off');
+      if (!officeSession) return;
+      const pEl = document.getElementById('offFProv');
+      const dEl = document.getElementById('offFDist');
+      const lEl = document.getElementById('offFLocal');
+      const wEl = document.getElementById('offFWard');
+      pEl.value = officeSession.province; pEl.disabled = true;
+      fillSelect(dEl, getDistricts(officeSession.province), 'सबै जिल्ला', officeSession.district);
+      dEl.disabled = true;
+      fillSelect(lEl, getLocals(officeSession.province, officeSession.district), 'सबै स्थानीय तह', officeSession.localLevel || '');
+      if (officeSession.scope === 'local' || officeSession.scope === 'ward') {
+        lEl.disabled = true;
+        fillSelect(wEl, wardList(), 'सबै वडा', officeSession.ward || '');
+        wEl.disabled = (officeSession.scope === 'ward');
+      } else {
+        lEl.disabled = false;
+        wEl.disabled = true;
+      }
+    }
+
+    function getScopedRecords(prefix) {
+      let list = records.slice();
+      if (prefix === 'off' && officeSession) {
+        list = list.filter(r => {
+          if (r.province !== officeSession.province || r.district !== officeSession.district) return false;
+          if ((officeSession.scope === 'local' || officeSession.scope === 'ward') && r.localLevel !== officeSession.localLevel) return false;
+          if (officeSession.scope === 'ward' && String(r.ward) !== String(officeSession.ward)) return false;
+          return true;
+        });
+      }
+      return list;
+    }
+
+    function getFilteredRecords(prefix) {
+      const q = (document.getElementById(prefix + 'FSearch').value || '').trim().toLowerCase();
+      const prov = document.getElementById(prefix + 'FProv').value;
+      const dist = document.getElementById(prefix + 'FDist').value;
+      const loc = document.getElementById(prefix + 'FLocal').value;
+      const ward = document.getElementById(prefix + 'FWard').value;
+      const stg = document.getElementById(prefix + 'FStage').value;
+      const df = (document.getElementById(prefix + 'FDateFrom').value || '').trim();
+      const dt = (document.getElementById(prefix + 'FDateTo').value || '').trim();
+
+      return getScopedRecords(prefix).filter(r => {
+        if (q && !(
+          (r.appNo||'').toLowerCase().includes(q) ||
+          (r.name||'').toLowerCase().includes(q) ||
+          (r.citizenshipNo||'').toLowerCase().includes(q) ||
+          (r.contact||'').toLowerCase().includes(q)
+        )) return false;
+        if (prov && r.province !== prov) return false;
+        if (dist && r.district !== dist) return false;
+        if (loc && r.localLevel !== loc) return false;
+        if (ward && String(r.ward) !== String(ward)) return false;
+        if (stg && computeStage(r).id !== stg) return false;
+        if (df && (!r.receivedDate || r.receivedDate < df)) return false;
+        if (dt && (!r.receivedDate || r.receivedDate > dt)) return false;
+        return true;
+      });
+    }
+
+    function renderKPIs(prefix, baseList) {
+      const curStg = document.getElementById(prefix + 'FStage').value;
+      const counts = { all: baseList.length };
+      STAGES.forEach(s => counts[s.id] = 0);
+      baseList.forEach(r => counts[computeStage(r).id]++);
+      const items = [{ id: '', label: currentLang==='ne'?'जम्मा फाइल':'Total Files', val: counts.all, color: '#1e3a8a' }]
+        .concat(STAGES.map(s => ({ id: s.id, label: s[currentLang], val: counts[s.id], color: '#2563eb' })));
+      document.getElementById(prefix + 'KpiGrid').innerHTML = items.map(k =>
+        `<div class="kpi-card ${curStg===k.id?'active':''}" style="border-left-color:${k.color};" onclick="filterByStage('${prefix}','${k.id}')">
+          <div class="kpi-label">${k.label}</div>
+          <div class="kpi-val">${k.val}</div>
+        </div>`
+      ).join('');
+    }
+    function filterByStage(prefix, stgId) {
+      document.getElementById(prefix + 'FStage').value = stgId;
+      prefix === 'off' ? renderOfficeView() : renderAdminView();
+    }
+    function resetFilters(prefix) {
+      document.getElementById(prefix + 'FSearch').value = '';
+      document.getElementById(prefix + 'FStage').value = '';
+      document.getElementById(prefix + 'FDateFrom').value = '';
+      document.getElementById(prefix + 'FDateTo').value = '';
+      if (prefix === 'off') applyOfficeFilterScope();
+      else initFilterDropdowns('adm');
+      prefix === 'off' ? renderOfficeView() : renderAdminView();
+    }
+    function toggleMobFilter(prefix) {
+      document.getElementById(prefix + 'FilterBody').classList.toggle('collapsed');
+    }
+    function setViewMode(prefix, mode) {
+      viewModes[prefix] = mode;
+      prefix === 'off' ? renderOfficeView() : renderAdminView();
+    }
+
+    function renderRecordsList(prefix, list, isAdmin) {
+      const mode = viewModes[prefix];
+      document.getElementById(prefix + 'ViewCardBtn').className = 'btn btn-xs ' + (mode==='card'?'btn-primary':'btn-outline');
+      document.getElementById(prefix + 'ViewTableBtn').className = 'btn btn-xs ' + (mode==='table'?'btn-primary':'btn-outline');
+      document.getElementById(prefix + 'CountText').textContent = `देखाइएका फाइलहरू: ${list.length}`;
+
+      const box = document.getElementById(prefix + 'ListContainer');
+      if (list.length === 0) {
+        box.innerHTML = `<div class="card text-center" style="padding:36px 16px;">
+          <div style="font-size:34px;">📂</div>
+          <h3 class="text-base font-bold mt-2">कुनै फाइल रेकर्ड छैन</h3>
+          <p class="text-xs text-muted">${isAdmin ? 'नयाँ फाइल दर्ता गर्न माथिको "➕ नयाँ फाइल दर्ता" बटन थिच्नुहोस् वा CSV आयात गर्नुहोस्।' : 'तपाईंको क्षेत्राधिकार वा फिल्टर अनुसार कुनै फाइल फेला परेन।'}</p>
+        </div>`;
+        return;
+      }
+
+      if (mode === 'card') {
+        box.innerHTML = `<div class="cards-grid">` + list.map((r, idx) => {
+          const st = computeStage(r);
+          const pct = computeProgress(r);
+          return `<div class="rec-card">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                ${isAdmin ? `<input type="checkbox" ${selectedIds.has(r.id)?'checked':''} onchange="toggleSel('${r.id}', this.checked)" />` : ''}
+                <span class="badge b-blue">#${idx+1} · ${esc(r.appNo)}</span>
+              </div>
+              <span class="badge ${st.cls}">${st[currentLang]}</span>
+            </div>
+            <div class="font-bold text-base text-navy">${esc(r.name)}</div>
+            <div class="rec-card-meta">
+              <div>📍 ${esc(r.localLevel)}-${esc(r.ward)}</div>
+              <div>🪪 ${esc(r.citizenshipNo || '—')}</div>
+              <div>📞 ${esc(r.contact || '—')}</div>
+              <div>📅 प्राप्त: ${esc(r.receivedDate || '—')}</div>
+            </div>
+            <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
+            <div class="flex flex-wrap gap-1 mt-1">
+              <button type="button" class="btn btn-xs btn-soft-blue" onclick="openDetailModal('${r.id}', false)">👁️ विवरण</button>
+              ${isAdmin ? `
+                <button type="button" class="btn btn-xs btn-soft-green" onclick="openQuickModal('${r.id}')">⚡ अवस्था</button>
+                <button type="button" class="btn btn-xs btn-outline" onclick="openRecordModal('${r.id}')">✏️ सम्पादन</button>
+                <button type="button" class="btn btn-xs btn-soft-red" onclick="deleteRecord('${r.id}')">🗑️</button>
+              ` : ''}
+            </div>
+          </div>`;
+        }).join('') + `</div>`;
+        return;
+      }
+
+      // Desktop Full 20-Column Table
+      const headers = [
+        isAdmin ? `<th class="sticky-col-1"><input type="checkbox" onchange="toggleSelAll(this.checked)" /></th>` : '',
+        `<th class="${isAdmin?'':'sticky-col-1'}">क्र.सं.</th>`,
+        `<th class="sticky-col-2">निवेदन नं</th>`,
+        `<th>निवेदकको नाम</th>`,
+        `<th>ना.प्र.नं.</th>`,
+        `<th>सम्पर्क नं</th>`,
+        `<th>पति/पत्नीको नाम</th>`,
+        `<th>प्रदेश</th>`,
+        `<th>जिल्ला</th>`,
+        `<th>स्थानीय तह</th>`,
+        `<th>वडा</th>`,
+        `<th>अवस्था</th>`,
+        ...DATE_FIELDS.map(f => `<th>${f[currentLang]}</th>`),
+        `<th>कैफियत</th>`,
+        `<th class="sticky-right">कार्य</th>`
+      ].join('');
+
+      const rows = list.map((r, idx) => {
+        const st = computeStage(r);
+        return `<tr>
+          ${isAdmin ? `<td class="sticky-col-1"><input type="checkbox" ${selectedIds.has(r.id)?'checked':''} onchange="toggleSel('${r.id}', this.checked)" /></td>` : ''}
+          <td class="${isAdmin?'':'sticky-col-1'}">${idx + 1}</td>
+          <td class="sticky-col-2 font-bold text-navy">${esc(r.appNo)}</td>
+          <td class="font-semibold">${esc(r.name)}</td>
+          <td>${esc(r.citizenshipNo||'—')}</td>
+          <td>${esc(r.contact||'—')}</td>
+          <td>${esc(r.spouseName||'—')}</td>
+          <td>${esc(r.province||'—')}</td>
+          <td>${esc(r.district||'—')}</td>
+          <td>${esc(r.localLevel||'—')}</td>
+          <td>${esc(r.ward||'—')}</td>
+          <td><span class="badge ${st.cls}">${st[currentLang]}</span></td>
+          ${DATE_FIELDS.map(f => `<td>${esc(r[f.key]||'—')}</td>`).join('')}
+          <td>${esc(r.remarks||'—')}</td>
+          <td class="sticky-right">
+            <div class="flex gap-1">
+              <button type="button" class="btn btn-xs btn-soft-blue" onclick="openDetailModal('${r.id}', false)">👁️</button>
+              ${isAdmin ? `
+                <button type="button" class="btn btn-xs btn-soft-green" onclick="openQuickModal('${r.id}')">⚡</button>
+                <button type="button" class="btn btn-xs btn-outline" onclick="openRecordModal('${r.id}')">✏️</button>
+                <button type="button" class="btn btn-xs btn-soft-red" onclick="deleteRecord('${r.id}')">🗑️</button>
+              ` : ''}
+            </div>
+          </td>
+        </tr>`;
+      }).join('');
+
+      box.innerHTML = `<div class="table-wrap"><table><thead><tr>${headers}</tr></thead><tbody>${rows}</tbody></table></div>`;
+    }
+
+    function renderOfficeView() {
+      const base = getScopedRecords('off');
+      renderKPIs('off', base);
+      const filtered = getFilteredRecords('off');
+      renderRecordsList('off', filtered, false);
+    }
+    function renderAdminView() {
+      renderKPIs('adm', records);
+      const filtered = getFilteredRecords('adm');
+      document.getElementById('bulkSelCount').textContent = selectedIds.size;
+      renderRecordsList('adm', filtered, true);
+    }
+
+    function toggleSel(id, chk) {
+      chk ? selectedIds.add(id) : selectedIds.delete(id);
+      document.getElementById('bulkSelCount').textContent = selectedIds.size;
+    }
+    function toggleSelAll(chk) {
+      const list = getFilteredRecords('adm');
+      list.forEach(r => chk ? selectedIds.add(r.id) : selectedIds.delete(r.id));
+      renderAdminView();
+    }
+
+    // =========================================================================
+    // 11. RECORD CRUD MODAL (20 FIELDS + OPTIONAL PER-FIELD REMARKS)
+    // =========================================================================
+    let allRemarksExpanded = false;
+    function buildRecordFormFields(rec) {
+      const fr = (rec && rec.fieldRemarks) || {};
+      allRemarksExpanded = false;
+      document.getElementById('recBasicFields').innerHTML = BASIC_FIELDS.map(f => {
+        const val = rec ? (rec[f.key] || '') : '';
+        const rmk = fr[f.key] || '';
+        const ctrl = f.type === 'select'
+          ? `<select id="f_${f.key}" class="select" ${f.req?'required':''} onchange="onRecDropdownChange('${f.key}')"></select>`
+          : `<input type="text" id="f_${f.key}" class="input" value="${esc(val)}" ${f.req?'required':''} />`;
+        return `<div class="form-group">
+          <label class="form-label">
+            <span>${f[currentLang]} ${f.req?'<span class="req">*</span>':''}</span>
+            <button type="button" class="rmk-btn ${rmk?'has-val':''}" id="rmkbtn_${f.key}" onclick="toggleFieldRemark('${f.key}')">💬</button>
+          </label>
+          ${ctrl}
+          <input type="text" id="rmk_${f.key}" class="rmk-input ${rmk?'':'hidden'}" value="${esc(rmk)}" placeholder="${f[currentLang]} कैफियत..." oninput="document.getElementById('rmkbtn_${f.key}').classList.toggle('has-val', !!this.value.trim())" />
+        </div>`;
+      }).join('');
+
+      document.getElementById('recDateFields').innerHTML = DATE_FIELDS.map(f => {
+        const val = rec ? (rec[f.key] || '') : '';
+        const rmk = fr[f.key] || '';
+        return `<div class="form-group">
+          <label class="form-label">
+            <span>${f[currentLang]}</span>
+            <button type="button" class="rmk-btn ${rmk?'has-val':''}" id="rmkbtn_${f.key}" onclick="toggleFieldRemark('${f.key}')">💬</button>
+          </label>
+          <div class="date-wrap">
+            <input type="text" id="f_${f.key}" class="input" value="${esc(val)}" placeholder="YYYY-MM-DD" />
+            <button type="button" class="date-trigger" onclick="openBSPicker('f_${f.key}')">📅</button>
+          </div>
+          <input type="text" id="rmk_${f.key}" class="rmk-input ${rmk?'':'hidden'}" value="${esc(rmk)}" placeholder="${f[currentLang]} कैफियत..." oninput="document.getElementById('rmkbtn_${f.key}').classList.toggle('has-val', !!this.value.trim())" />
+        </div>`;
+      }).join('');
+
+      // Populate cascading selects
+      const pEl = document.getElementById('f_province');
+      const dEl = document.getElementById('f_district');
+      const lEl = document.getElementById('f_localLevel');
+      const wEl = document.getElementById('f_ward');
+      fillSelect(pEl, getProvinces(), 'प्रदेश छान्नुहोस्', rec ? rec.province : '');
+      const dists = rec ? getDistricts(rec.province) : [];
+      fillSelect(dEl, dists, 'जिल्ला छान्नुहोस्', rec ? rec.district : ''); dEl.disabled = !(rec && rec.province);
+      const locs = rec ? getLocals(rec.province, rec.district) : [];
+      fillSelect(lEl, locs, 'स्थानीय तह छान्नुहोस्', rec ? rec.localLevel : ''); lEl.disabled = !(rec && rec.district);
+      fillSelect(wEl, (rec && rec.localLevel) ? wardList() : [], 'वडा छान्नुहोस्', rec ? String(rec.ward||'') : ''); wEl.disabled = !(rec && rec.localLevel);
+    }
+
+    function onRecDropdownChange(key) {
+      const pEl = document.getElementById('f_province');
+      const dEl = document.getElementById('f_district');
+      const lEl = document.getElementById('f_localLevel');
+      const wEl = document.getElementById('f_ward');
+      if (key === 'province') {
+        fillSelect(dEl, getDistricts(pEl.value), 'जिल्ला छान्नुहोस्', ''); dEl.disabled = !pEl.value;
+        fillSelect(lEl, [], 'स्थानीय तह छान्नुहोस्', ''); lEl.disabled = true;
+        fillSelect(wEl, [], 'वडा छान्नुहोस्', ''); wEl.disabled = true;
+      } else if (key === 'district') {
+        fillSelect(lEl, getLocals(pEl.value, dEl.value), 'स्थानीय तह छान्नुहोस्', ''); lEl.disabled = !dEl.value;
+        fillSelect(wEl, [], 'वडा छान्नुहोस्', ''); wEl.disabled = true;
+      } else if (key === 'localLevel') {
+        fillSelect(wEl, lEl.value ? wardList() : [], 'वडा छान्नुहोस्', ''); wEl.disabled = !lEl.value;
+      }
+    }
+    function toggleFieldRemark(key) {
+      document.getElementById('rmk_' + key).classList.toggle('hidden');
+    }
+    function toggleAllRemarksInForm() {
+      allRemarksExpanded = !allRemarksExpanded;
+      document.querySelectorAll('#recordForm .rmk-input').forEach(el => {
+        el.classList.toggle('hidden', !allRemarksExpanded && !el.value.trim());
+      });
+    }
+
+    function openRecordModal(id) {
+      const rec = id ? records.find(r => r.id === id) : null;
+      document.getElementById('recId').value = rec ? rec.id : '';
+      document.getElementById('recModalTitle').textContent = rec ? 'फाइल विवरण सम्पादन' : 'नयाँ फाइल दर्ता';
+      buildRecordFormFields(rec);
+      document.getElementById('f_remarks').value = rec ? (rec.remarks || '') : '';
+      openModal('recordModal');
+    }
+
+    function saveRecord(e) {
+      e.preventDefault();
+      const id = document.getElementById('recId').value;
+      const obj = { id: id || ('rec_' + Date.now() + '_' + Math.random().toString(36).slice(2,6)), fieldRemarks: {} };
+      BASIC_FIELDS.forEach(f => {
+        obj[f.key] = document.getElementById('f_' + f.key).value.trim();
+        const rmk = document.getElementById('rmk_' + f.key).value.trim();
+        if (rmk) obj.fieldRemarks[f.key] = rmk;
+      });
+      DATE_FIELDS.forEach(f => {
+        obj[f.key] = document.getElementById('f_' + f.key).value.trim();
+        const rmk = document.getElementById('rmk_' + f.key).value.trim();
+        if (rmk) obj.fieldRemarks[f.key] = rmk;
+      });
+      obj.remarks = document.getElementById('f_remarks').value.trim();
+
+      if (id) {
+        const idx = records.findIndex(r => r.id === id);
+        if (idx >= 0) records[idx] = obj;
+        addAudit(adminSession.username, 'UPDATE_FILE', `निवेदन नं ${obj.appNo} अद्यावधिक`);
+      } else {
+        records.unshift(obj);
+        addAudit(adminSession.username, 'CREATE_FILE', `निवेदन नं ${obj.appNo} दर्ता`);
+      }
+      persistAll();
+      closeModal('recordModal');
+      renderAdminView();
+      showToast('✅ फाइल सुरक्षित भयो।');
+    }
+
+    function deleteRecord(id) {
+      const r = records.find(x => x.id === id);
+      if (!r) return;
+      askConfirm(`निवेदन नं "${r.appNo}" (${r.name}) स्थायी रूपमा मेटाउने हो?`, () => {
+        records = records.filter(x => x.id !== id);
+        selectedIds.delete(id);
+        addAudit(adminSession.username, 'DELETE_FILE', `निवेदन नं ${r.appNo} मेटाइयो`);
+        persistAll();
+        renderAdminView();
+        showToast('🗑️ फाइल मेटाइयो।');
+      });
+    }
+
+    // =========================================================================
+    // 12. QUICK STATUS & BULK OPERATIONS + DETAIL MODAL
+    // =========================================================================
+    function openQuickModal(id) {
+      const r = records.find(x => x.id === id);
+      if (!r) return;
+      document.getElementById('quickMode').value = 'single';
+      document.getElementById('quickRecId').value = id;
+      document.getElementById('quickModalTitle').textContent = '⚡ द्रुत अवस्था अद्यावधिक';
+      document.getElementById('quickDesc').textContent = `निवेदन नं: ${r.appNo} — ${r.name}`;
+      document.getElementById('quickField').innerHTML = DATE_FIELDS.map(f => `<option value="${f.key}">${f[currentLang]}</option>`).join('');
+      const t = adToBS(new Date());
+      document.getElementById('quickDate').value = `${t.y}-${pad2(t.m)}-${pad2(t.d)}`;
+      document.getElementById('quickRemark').value = '';
+      openModal('quickModal');
+    }
+    function openBulkModal() {
+      if (selectedIds.size === 0) { showToast('पहिले कम्तीमा एउटा फाइल छान्नुहोस्।'); return; }
+      document.getElementById('quickMode').value = 'bulk';
+      document.getElementById('quickRecId').value = '';
+      document.getElementById('quickModalTitle').textContent = `⚡ थोक अवस्था अद्यावधिक (${selectedIds.size} फाइल)`;
+      document.getElementById('quickDesc').textContent = `छानिएका ${selectedIds.size} वटै फाइलमा एकैपटक मिति र कैफियत अद्यावधिक हुनेछ।`;
+      document.getElementById('quickField').innerHTML = DATE_FIELDS.map(f => `<option value="${f.key}">${f[currentLang]}</option>`).join('');
+      const t = adToBS(new Date());
+      document.getElementById('quickDate').value = `${t.y}-${pad2(t.m)}-${pad2(t.d)}`;
+      document.getElementById('quickRemark').value = '';
+      openModal('quickModal');
+    }
+    function saveQuickOrBulk(e) {
+      e.preventDefault();
+      const mode = document.getElementById('quickMode').value;
+      const field = document.getElementById('quickField').value;
+      const dt = document.getElementById('quickDate').value.trim();
+      const rmk = document.getElementById('quickRemark').value.trim();
+      const targets = mode === 'bulk' ? records.filter(r => selectedIds.has(r.id)) : records.filter(r => r.id === document.getElementById('quickRecId').value);
+      targets.forEach(r => {
+        r[field] = dt;
+        if (!r.fieldRemarks) r.fieldRemarks = {};
+        if (rmk) r.fieldRemarks[field] = rmk;
+      });
+      addAudit(adminSession.username, mode==='bulk'?'BULK_UPDATE':'QUICK_UPDATE', `${targets.length} फाइलमा ${field} = ${dt}`);
+      persistAll();
+      closeModal('quickModal');
+      renderAdminView();
+      showToast(`✅ ${targets.length} फाइल अद्यावधिक भयो।`);
+    }
+    function bulkDeleteSelected() {
+      if (selectedIds.size === 0) { showToast('पहिले फाइलहरू छान्नुहोस्।'); return; }
+      askConfirm(`छानिएका ${selectedIds.size} वटा फाइल स्थायी रूपमा मेटाउने हो?`, () => {
+        const cnt = selectedIds.size;
+        records = records.filter(r => !selectedIds.has(r.id));
+        selectedIds.clear();
+        addAudit(adminSession.username, 'BULK_DELETE', `${cnt} वटा फाइल मेटाइयो`);
+        persistAll();
+        renderAdminView();
+        showToast(`🗑️ ${cnt} वटा फाइल मेटाइयो।`);
+      });
+    }
+
+    function openDetailModal(id, maskContact) {
+      const r = records.find(x => x.id === id);
+      if (!r) return;
+      const st = computeStage(r);
+      const fr = r.fieldRemarks || {};
+      const basicHTML = BASIC_FIELDS.map(f => {
+        const val = f.key === 'contact' && maskContact ? maskPhone(r[f.key]) : (r[f.key] || '—');
+        const rmk = fr[f.key];
+        return `<div style="padding:6px 8px;background:#f8fafc;border-radius:8px;border:1px solid #e2e8f0;">
+          <div class="text-xs text-muted">${f[currentLang]}</div>
+          <div class="font-bold text-sm">${esc(val)}</div>
+          ${rmk ? `<div class="text-xs text-muted">💬 ${esc(rmk)}</div>` : ''}
+        </div>`;
+      }).join('');
+      document.getElementById('detailModalBody').innerHTML = `
+        <div class="text-center mb-3" style="border-bottom:2px solid #1e3a8a;padding-bottom:10px;">
+          <div class="font-bold text-navy text-base">भूमि समस्या समाधान आयोग — जिल्ला समिति</div>
+          <div class="text-xs text-muted">आधिकारिक फाइल ट्र्याकिङ विवरण स्लिप</div>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <strong>निवेदन नं: ${esc(r.appNo)}</strong>
+          <span class="badge ${st.cls}">${st[currentLang]} (${computeProgress(r)}%)</span>
+        </div>
+        <div class="form-grid mb-4">${basicHTML}</div>
+        <div class="font-bold text-xs text-navy mb-2">कार्यप्रगति समयरेखा (Timeline)</div>
+        ${renderTimelineHTML(r)}
+        ${r.remarks ? `<div class="mt-3 p-2" style="background:#fffbeb;border:1px solid #fcd34d;border-radius:8px;padding:8px 10px;"><strong>कैफियत:</strong> ${esc(r.remarks)}</div>` : ''}
+      `;
+      openModal('detailModal');
+    }
+
+    function printOfficeReport() {
+      const list = getFilteredRecords('off');
+      document.getElementById('detailModalTitle').textContent = 'कार्यालय सारांश रिपोर्ट';
+      document.getElementById('detailModalBody').innerHTML = `
+        <div class="text-center mb-3" style="border-bottom:2px solid #1e3a8a;padding-bottom:10px;">
+          <div class="font-bold text-navy text-base">भूमि समस्या समाधान आयोग — कार्यालय सारांश रिपोर्ट</div>
+          <div class="text-xs text-muted">${esc(officeSession.name)} | जम्मा फाइल: ${list.length}</div>
+        </div>
+        <table style="width:100%;font-size:12px;">
+          <thead><tr><th>क्र.सं.</th><th>निवेदन नं</th><th>निवेदकको नाम</th><th>स्थानीय तह/वडा</th><th>प्राप्त मिति</th><th>अवस्था</th></tr></thead>
+          <tbody>${list.map((r,i)=>`<tr><td>${i+1}</td><td>${esc(r.appNo)}</td><td>${esc(r.name)}</td><td>${esc(r.localLevel)}-${esc(r.ward)}</td><td>${esc(r.receivedDate||'—')}</td><td>${computeStage(r)[currentLang]}</td></tr>`).join('')}</tbody>
+        </table>`;
+      openModal('detailModal');
+    }
+
+    // =========================================================================
+    // 13. USER MANAGEMENT (OFFICE & ADMIN ACCOUNTS)
+    // =========================================================================
+    function switchAdminSub(sub) {
+      document.getElementById('admRecordsPane').classList.toggle('hidden', sub !== 'records');
+      document.getElementById('admUsersPane').classList.toggle('hidden', sub !== 'users');
+      document.getElementById('admSubRecBtn').className = 'btn btn-sm ' + (sub==='records'?'btn-primary':'btn-outline');
+      document.getElementById('admSubUsrBtn').className = 'btn btn-sm ' + (sub==='users'?'btn-primary':'btn-outline');
+      if (sub === 'users') renderUsersLists();
+    }
+
+    function renderUsersLists() {
+      const oBox = document.getElementById('officeUsersList');
+      if (officeUsers.length === 0) {
+        oBox.innerHTML = '<p class="text-xs text-muted text-center">कुनै कार्यालय खाता बनाइएको छैन। "➕ नयाँ कार्यालय खाता" थिचेर बनाउनुहोस्।</p>';
+      } else {
+        oBox.innerHTML = `<div class="cards-grid">` + officeUsers.map(u => `
+          <div class="rec-card">
+            <div class="flex items-center justify-between">
+              <strong class="text-navy">${esc(u.name)}</strong>
+              <span class="badge ${u.status==='active'?'b-green':'b-red'}">${u.status==='active'?'सक्रिय':'निलम्बित'}</span>
+            </div>
+            <div class="text-xs text-muted">युजरनेम: <strong>${esc(u.username)}</strong></div>
+            <div class="text-xs text-muted">क्षेत्र: ${esc(u.province)} › ${esc(u.district)}${u.localLevel?' › '+esc(u.localLevel):''}${u.ward?' - वडा '+esc(u.ward):''}</div>
+            <div class="flex gap-1 mt-1">
+              <button type="button" class="btn btn-xs btn-outline" onclick="openUserModal('office','${u.id}')">✏️ सम्पादन</button>
+              <button type="button" class="btn btn-xs btn-soft-red" onclick="deleteUser('office','${u.id}')">🗑️ मेटाउनुहोस्</button>
+            </div>
+          </div>`).join('') + `</div>`;
+      }
+
+      const aBox = document.getElementById('adminUsersList');
+      aBox.innerHTML = `<div class="cards-grid">` + adminUsers.map(u => `
+        <div class="rec-card">
+          <div class="flex items-center justify-between">
+            <strong class="text-red">${esc(u.name)}</strong>
+            <span class="badge ${u.status==='active'?'b-green':'b-red'}">${u.role}</span>
+          </div>
+          <div class="text-xs text-muted">युजरनेम: <strong>${esc(u.username)}</strong></div>
+          <div class="flex gap-1 mt-1">
+            <button type="button" class="btn btn-xs btn-outline" onclick="openUserModal('admin','${u.id}')">✏️ सम्पादन</button>
+            ${u.id !== adminSession?.id ? `<button type="button" class="btn btn-xs btn-soft-red" onclick="deleteUser('admin','${u.id}')">🗑️ मेटाउनुहोस्</button>` : ''}
+          </div>
+        </div>`).join('') + `</div>`;
+    }
+
+    function openUserModal(type, id) {
+      const list = type === 'office' ? officeUsers : adminUsers;
+      const u = id ? list.find(x => x.id === id) : null;
+      document.getElementById('uType').value = type;
+      document.getElementById('uId').value = id || '';
+      document.getElementById('userModalTitle').textContent = (u ? 'सम्पादन: ' : 'नयाँ ') + (type === 'office' ? 'कार्यालय खाता' : 'एडमिन खाता');
+      document.getElementById('uName').value = u ? u.name : '';
+      document.getElementById('uUsername').value = u ? u.username : '';
+      document.getElementById('uPassword').value = '';
+      document.getElementById('uPassword').required = !u;
+      document.getElementById('uPassReq').classList.toggle('hidden', !!u);
+      document.getElementById('uStatus').value = u ? u.status : 'active';
+      updateStrengthMeter('', 'uStrengthFill', 'uStrengthTxt');
+
+      document.getElementById('uAdminFields').classList.toggle('hidden', type !== 'admin');
+      document.getElementById('uOfficeFields').classList.toggle('hidden', type !== 'office');
+
+      if (type === 'admin') {
+        document.getElementById('uPin').value = '';
+        document.getElementById('uRole').value = u ? u.role : 'operator';
+      } else {
+        document.getElementById('uScope').value = u ? u.scope : 'local';
+        fillSelect(document.getElementById('uProv'), getProvinces(), 'प्रदेश छान्नुहोस्', u ? u.province : '');
+        fillSelect(document.getElementById('uDist'), u ? getDistricts(u.province) : [], 'जिल्ला छान्नुहोस्', u ? u.district : '');
+        fillSelect(document.getElementById('uLocal'), u ? getLocals(u.province, u.district) : [], 'स्थानीय तह छान्नुहोस्', u ? u.localLevel : '');
+        fillSelect(document.getElementById('uWard'), wardList(), 'वडा छान्नुहोस्', u ? String(u.ward||'') : '');
+        onUserScopeChange();
+      }
+      openModal('userModal');
+    }
+    function onUserScopeChange() {
+      const sc = document.getElementById('uScope').value;
+      document.getElementById('uLocalWrap').classList.toggle('hidden', sc === 'district');
+      document.getElementById('uWardWrap').classList.toggle('hidden', sc !== 'ward');
+    }
+    function onUserProvChange() {
+      const p = document.getElementById('uProv').value;
+      fillSelect(document.getElementById('uDist'), getDistricts(p), 'जिल्ला छान्नुहोस्', '');
+      fillSelect(document.getElementById('uLocal'), [], 'स्थानीय तह छान्नुहोस्', '');
+    }
+    function onUserDistChange() {
+      const p = document.getElementById('uProv').value;
+      const d = document.getElementById('uDist').value;
+      fillSelect(document.getElementById('uLocal'), getLocals(p, d), 'स्थानीय तह छान्नुहोस्', '');
+    }
+
+    function saveUser(e) {
+      e.preventDefault();
+      const type = document.getElementById('uType').value;
+      const id = document.getElementById('uId').value;
+      const name = document.getElementById('uName').value.trim();
+      const username = document.getElementById('uUsername').value.trim();
+      const pass = document.getElementById('uPassword').value;
+      const status = document.getElementById('uStatus').value;
+      const list = type === 'office' ? officeUsers : adminUsers;
+      if (list.some(x => x.username === username && x.id !== id)) {
+        showToast('❌ यो युजरनेम पहिले नै प्रयोगमा छ।'); return;
+      }
+      let obj = id ? list.find(x => x.id === id) : { id: type + '_' + Date.now() };
+      obj.name = name; obj.username = username; obj.status = status;
+      if (pass) obj.passwordHash = hashSecret(pass);
+
+      if (type === 'admin') {
+        const pin = document.getElementById('uPin').value.trim();
+        if (!id && !isValidPin(pin)) { showToast('❌ नयाँ एडमिनका लागि ४–६ अंकको PIN अनिवार्य छ।'); return; }
+        if (pin) obj.pinHash = hashSecret(pin);
+        obj.role = document.getElementById('uRole').value;
+        obj.isDefault = false;
+      } else {
+        obj.scope = document.getElementById('uScope').value;
+        obj.province = document.getElementById('uProv').value;
+        obj.district = document.getElementById('uDist').value;
+        obj.localLevel = obj.scope === 'district' ? '' : document.getElementById('uLocal').value;
+        obj.ward = obj.scope === 'ward' ? document.getElementById('uWard').value : '';
+      }
+      if (!id) list.push(obj);
+      addAudit(adminSession.username, id ? 'UPDATE_USER' : 'CREATE_USER', `${type}: ${username}`);
+      persistAll();
+      closeModal('userModal');
+      renderUsersLists();
+      showToast('✅ प्रयोगकर्ता सुरक्षित भयो।');
+    }
+    function deleteUser(type, id) {
+      askConfirm('यो प्रयोगकर्ता खाता स्थायी रूपमा मेटाउने हो?', () => {
+        if (type === 'office') officeUsers = officeUsers.filter(x => x.id !== id);
+        else adminUsers = adminUsers.filter(x => x.id !== id);
+        addAudit(adminSession.username, 'DELETE_USER', `${type} user deleted`);
+        persistAll();
+        renderUsersLists();
+        showToast('🗑️ खाता मेटाइयो।');
+      });
+    }
+
+    function generateStrongPass(inputId) {
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789@#$!';
+      let p = '';
+      for (let i = 0; i < 12; i++) p += chars[Math.floor(Math.random() * chars.length)];
+      const el = document.getElementById(inputId);
+      el.value = p;
+      el.dispatchEvent(new Event('input'));
+    }
+    function updateStrengthMeter(val, fillId, txtId) {
+      let score = 0;
+      let hasUpper = false, hasLower = false, hasDigit = false, hasSpecial = false;
+      for (let i = 0; i < val.length; i++) {
+        const c = val.charCodeAt(i);
+        if (c >= 65 && c <= 90) hasUpper = true;
+        else if (c >= 97 && c <= 122) hasLower = true;
+        else if (c >= 48 && c <= 57) hasDigit = true;
+        else hasSpecial = true;
+      }
+      if (val.length >= 6) score++;
+      if (val.length >= 10) score++;
+      if (hasUpper && hasLower) score++;
+      if (hasDigit && hasSpecial) score++;
+      const colors = ['#e2e8f0','#ef4444','#f59e0b','#10b981','#047857'];
+      const labels = ['','कमजोर','मध्यम','बलियो','अति बलियो'];
+      document.getElementById(fillId).style.width = (score * 25) + '%';
+      document.getElementById(fillId).style.background = colors[score];
+      document.getElementById(txtId).textContent = val ? 'पासवर्ड शक्ति: ' + labels[score] : '';
+    }
+
+    // =========================================================================
+    // 14. CSV IMPORT / EXPORT, JSON BACKUP / RESTORE, AUDIT & CLOUD MODAL
+    // =========================================================================
+    const CSV_COLS = ['appNo','name','citizenshipNo','contact','spouseName','province','district','localLevel','ward',
+      ...DATE_FIELDS.map(f=>f.key),'remarks'];
+    const CSV_HEADERS = ['क्र.सं.','निवेदन नं','निवेदकको नाम','निवेदक ना.प्र.नं.','सम्पर्क नं','निवेदकको पति/पत्नीको नाम',
+      'प्रदेश','जिल्ला','स्थानीय तह','वडा नं',...DATE_FIELDS.map(f=>f.ne),'कैफियत','क्षेत्रगत कैफियत(JSON)'];
+
+    function csvEsc(v) { return '"' + String(v==null?'':v).split('"').join('""') + '"'; }
+    function downloadBlob(content, filename, mime) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = filename; a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+    function exportCSV(portal) {
+      const list = portal === 'office' ? getFilteredRecords('off') : getFilteredRecords('adm');
+      const lines = [CSV_HEADERS.map(csvEsc).join(',')];
+      list.forEach((r, i) => {
+        const row = [i+1, ...CSV_COLS.map(k => r[k]||''), JSON.stringify(r.fieldRemarks||{})];
+        lines.push(row.map(csvEsc).join(','));
+      });
+      downloadBlob('\uFEFF' + lines.join('\r\n'), `land_committee_files_${Date.now()}.csv`, 'text/csv;charset=utf-8;');
+      showToast('📥 Excel-मैत्री CSV डाउनलोड भयो।');
+    }
+    function downloadCSVTemplate() {
+      downloadBlob('\uFEFF' + CSV_HEADERS.map(csvEsc).join(',') + '\r\n', 'land_committee_template.csv', 'text/csv;charset=utf-8;');
+    }
+    function importCSV(e) {
+      const file = e.target.files[0]; if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        let text = String(ev.target.result || '');
+        if (text.length > 0 && text.charCodeAt(0) === 0xFEFF) text = text.slice(1);
+        const rows = text.split('\r\n').join('\n').split('\r').join('\n').split('\n').filter(l => l.trim());
+        let added = 0;
+        for (let i = 1; i < rows.length; i++) {
+          const cols = parseCSVLine(rows[i]);
+          if (cols.length < 3 || !cols[1]) continue;
+          const rec = { id: 'rec_' + Date.now() + '_' + i, fieldRemarks: {} };
+          CSV_COLS.forEach((k, idx) => { rec[k] = cols[idx + 1] || ''; });
+          if (cols[CSV_COLS.length + 1]) { try { rec.fieldRemarks = JSON.parse(cols[CSV_COLS.length + 1]); } catch (_) {} }
+          records.push(rec); added++;
+        }
+        addAudit(adminSession.username, 'CSV_IMPORT', `${added} फाइल आयात`);
+        persistAll(); renderAdminView();
+        showToast(`✅ ${added} वटा फाइल आयात भयो।`);
+      };
+      reader.readAsText(file, 'UTF-8');
+      e.target.value = '';
+    }
+    function exportJSONBackup() {
+      const payload = { version: 2, exportedAt: new Date().toISOString(), records, officeUsers, auditLogs };
+      downloadBlob(JSON.stringify(payload, null, 2), `lirc_backup_${Date.now()}.json`, 'application/json');
+      showToast('💾 JSON ब्याकअप डाउनलोड भयो।');
+    }
+    function importJSONBackup(e) {
+      const file = e.target.files[0]; if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          const data = JSON.parse(ev.target.result);
+          if (Array.isArray(data.records)) records = data.records;
+          if (Array.isArray(data.officeUsers)) officeUsers = data.officeUsers;
+          if (Array.isArray(data.auditLogs)) auditLogs = data.auditLogs;
+          addAudit(adminSession.username, 'JSON_RESTORE', 'JSON ब्याकअप रिस्टोर गरियो');
+          persistAll(); renderAdminView(); renderUsersLists();
+          showToast('♻️ JSON ब्याकअप रिस्टोर भयो।');
+        } catch (_) { showToast('❌ अमान्य JSON फाइल।'); }
+      };
+      reader.readAsText(file, 'UTF-8');
+      e.target.value = '';
+    }
+
+    function openAuditModal() {
+      const box = document.getElementById('auditModalBody');
+      if (auditLogs.length === 0) {
+        box.innerHTML = '<p class="text-xs text-muted text-center">कुनै गतिविधि रेकर्ड छैन।</p>';
+      } else {
+        box.innerHTML = `<div class="table-wrap"><table><thead><tr><th>समय</th><th>प्रयोगकर्ता</th><th>कार्य</th><th>विवरण</th></tr></thead><tbody>` +
+          auditLogs.map(l => `<tr><td>${esc(l.time)}</td><td><strong>${esc(l.actor)}</strong></td><td><span class="badge b-blue">${esc(l.action)}</span></td><td>${esc(l.detail)}</td></tr>`).join('') +
+          `</tbody></table></div>`;
+      }
+      openModal('auditModal');
+    }
+
+    function openCloudModal() {
+      document.getElementById('cloudErr').classList.add('hidden');
+      document.getElementById('cloudModalStatus').textContent = cloud.ready ? 'अवस्था: ☁️ Cloud Synced (जडित)' : 'अवस्था: 💾 Local Mode';
+      openModal('cloudModal');
+    }
+    async function connectCloudFromModal() {
+      const err = document.getElementById('cloudErr'); err.classList.add('hidden');
+      try {
+        const cfg = JSON.parse(document.getElementById('cloudConfigText').value.trim());
+        const ok = await cloud.connect(cfg);
+        if (!ok) throw new Error('Firebase जडान असफल भयो। Config र Anonymous Auth जाँच गर्नुहोस्।');
+        persistAll();
+        closeModal('cloudModal');
+        showToast('☁️ क्लाउड डाटाबेस सफलतापूर्वक जडान भयो!');
+      } catch (ex) {
+        err.textContent = ex.message || 'अमान्य JSON ढाँचा।';
+        err.classList.remove('hidden');
+      }
+    }
+    function disconnectCloud() {
+      cloud.disconnect();
+      closeModal('cloudModal');
+      showToast('💾 Local Mode मा स्विच गरियो।');
+    }
+
+    // =========================================================================
+    // 15. SYNCHRONOUS INITIALIZATION (GUARANTEED IMMEDIATE RENDER)
+    // =========================================================================
+    function initApp() {
+      initBSPicker();
+      bootstrapState();
+      populateStageFilters();
+      initFilterDropdowns('off');
+      initFilterDropdowns('adm');
+      document.getElementById('confirmOkBtn').onclick = () => {
+        closeModal('confirmModal');
+        if (typeof confirmCallback === 'function') confirmCallback();
+      };
+      updateSyncUI(false);
+      tryAutoCloud(); // Non-blocking optional cloud sync
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>
